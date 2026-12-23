@@ -1,0 +1,90 @@
+//@version=6
+// Volume profile from 1-minute bars (filled polyline) and a TPO profile with letters, for the current trade day. The test computes the same numbers again from the bars.
+indicator("Profiles", overlay = true, max_labels_count = 500, max_polylines_count = 100)
+float rowH = input.float(1.0, "Row height", minval = 0.01)
+int   wide = input.int(45, "Width in bars", minval = 5)
+string LETTERS = "ABCDEFGHIJKLMNOPQRSTUVWXYZabcdefghijklmnopqrstuvwxyz"
+
+[hs, ls, vs] = request.security_lower_tf(syminfo.tickerid, "1", [high, low, volume])
+var map<int, float>  vol    = map.new<int, float>()
+var map<int, string> tpo    = map.new<int, string>()
+var int start = na
+bool newDay = timeframe.change("D")
+if newDay
+    vol.clear()
+    tpo.clear()
+    start := time
+if not na(start)
+    for [i, h] in hs                                                    // volume of a minute, the same share for each row it touched
+        int a = math.floor(ls.get(i) / rowH)
+        int b = math.floor(h / rowH)
+        for r = a to b
+            vol.put(r, nz(vol.get(r)) + vs.get(i) / (b - a + 1))
+    int    p = math.floor((time - start) / 1800000)                     // one letter for each 30 minutes
+    string c = str.substring(LETTERS, p % 52, p % 52 + 1) // a holiday session is longer than 52 periods
+    for r = math.floor(low / rowH) to math.floor(high / rowH)
+        string s = tpo.contains(r) ? tpo.get(r) : ""
+        if not str.contains(s, c)
+            tpo.put(r, s + c)
+
+valueArea(array<float> q) =>                                            // from the POC, one row at a time, larger side first
+    int   poc = q.indexof(q.max())
+    int   lo = poc
+    int   hi = poc
+    float acc = q.get(poc)
+    while acc < 0.7 * q.sum() and (lo > 0 or hi < q.size() - 1)
+        float d = lo > 0 ? q.get(lo - 1) : -1.0
+        float u = hi < q.size() - 1 ? q.get(hi + 1) : -1.0
+        if u >= d
+            hi += 1
+            acc += u
+        else
+            lo -= 1
+            acc += d
+    [poc, lo, hi]
+
+side(array<float> q, int base, int x0, int dir, color c, color cv) =>
+    [poc, lo, hi] = valueArea(q)
+    for part = 0 to 1                                                   // all rows, then the value area on top
+        array<chart.point> pts = array.new<chart.point>()
+        int first = part == 0 ? 0 : lo
+        int last  = part == 0 ? q.size() - 1 : hi
+        pts.push(chart.point.from_index(x0, (base + first) * rowH))
+        for i = first to last
+            int x = x0 + dir * math.round(wide * q.get(i) / q.max())
+            pts.push(chart.point.from_index(x, (base + i) * rowH))
+            pts.push(chart.point.from_index(x, (base + i + 1) * rowH))
+        pts.push(chart.point.from_index(x0, (base + last + 1) * rowH))
+        polyline.new(pts, closed = true, line_color = color.new(c, 100), fill_color = part == 0 ? c : cv)
+    polyline.new(array.from(chart.point.from_index(x0, (base + poc + 0.5) * rowH), chart.point.from_index(x0 + dir * wide, (base + poc + 0.5) * rowH)), line_color = color.orange, line_width = 2)
+    [poc, lo, hi]
+
+var float vPoc = na, var float vVah = na, var float vVal = na, var float tPoc = na, var float tVah = na, var float tVal = na, var int singles = na
+if barstate.islast and vol.size() > 0
+    int lo = vol.keys().min()
+    int hi = vol.keys().max()
+    array<float> v = array.new<float>()
+    array<float> t = array.new<float>()
+    for r = lo to hi
+        v.push(nz(vol.get(r)))
+        t.push(tpo.contains(r) ? str.length(tpo.get(r)) : 0)
+    [vp, va, vb] = side(v, lo, bar_index + 2 + wide, -1, color.new(color.blue, 70), color.new(color.blue, 45))
+    vPoc := (lo + vp + 0.5) * rowH
+    vVah := (lo + vb + 1) * rowH
+    vVal := (lo + va) * rowH
+    [tp, ta1, tb] = valueArea(t)
+    tPoc := (lo + tp + 0.5) * rowH
+    tVah := (lo + tb + 1) * rowH
+    tVal := (lo + ta1) * rowH
+    singles := 0
+    for i = 0 to t.size() - 1
+        singles += t.get(i) == 1 ? 1 : 0
+        if t.get(i) > 0
+            label.new(bar_index + 6 + wide, (lo + i + 0.5) * rowH, tpo.get(lo + i), style = label.style_label_left, color = #00000000, textcolor = i == tp ? color.orange : i >= ta1 and i <= tb ? color.white : color.gray, size = size.tiny, text_font_family = font.family_monospace)
+plot(vPoc, "VP POC", display = display.data_window)
+plot(vVah, "VP VAH", display = display.data_window)
+plot(vVal, "VP VAL", display = display.data_window)
+plot(tPoc, "TPO POC", display = display.data_window)
+plot(tVah, "TPO VAH", display = display.data_window)
+plot(tVal, "TPO VAL", display = display.data_window)
+plot(singles, "Singles", display = display.data_window)

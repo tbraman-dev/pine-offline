@@ -1,0 +1,26 @@
+//@version=6
+indicator("Day levels", overlay = true, max_lines_count = 50, max_labels_count = 50)
+int fastLen = input.int(21, "Fast EMA")
+int slowLen = input.int(55, "Slow EMA")
+float fast = ta.ema(close, fastLen)
+float slow = ta.ema(close, slowLen)
+float atr = ta.atr(14)
+p1 = plot(fast, "Fast", color.aqua)
+p2 = plot(slow, "Slow", color.orange)
+fill(p1, p2, fast > slow ? color.new(color.aqua, 85) : color.new(color.orange, 85))
+
+[pdh, pdl, pdc] = request.security(syminfo.tickerid, "D", [high[1], low[1], close[1]], lookahead = barmerge.lookahead_on)
+level(float y, string name, color c) =>
+    line.new(bar_index - 150, y, bar_index + 3, y, color = c, style = line.style_dashed)
+    label.new(bar_index + 3, y, name + " " + str.tostring(y, format.mintick), style = label.style_label_left, color = color.new(c, 70), textcolor = color.white, size = size.small)
+
+if barstate.islast
+    level(pdh, "Prev day high", color.teal)
+    level(pdl, "Prev day low", color.red)
+    level(pdc, "Prev day close", color.gray)
+    var table t = table.new(position.top_center, 2, 2, bgcolor = color.new(color.black, 30))
+    t.cell(0, 0, "Trend", text_color = color.gray)
+    t.cell(1, 0, fast > slow ? "Up" : "Down", text_color = fast > slow ? color.aqua : color.orange)
+    t.cell(0, 1, "ATR 14", text_color = color.gray)
+    t.cell(1, 1, str.tostring(atr, "#.##"), text_color = color.white)
+alertcondition(ta.crossover(close, pdh), "Above prev day high", "Price is above the previous day high")

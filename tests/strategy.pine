@@ -1,0 +1,8 @@
+//@version=6
+strategy("Engine strategy test", overlay=true, initial_capital=50000, default_qty_type=strategy.fixed, default_qty_value=1, commission_type=strategy.commission.cash_per_contract, commission_value=2, margin_long=0, margin_short=0)
+f = ta.ema(close, 9), s = ta.ema(close, 21)
+if ta.crossover(f, s)
+    strategy.entry("L", strategy.long)
+if ta.crossunder(f, s)
+    strategy.close("L")
+plot(f), plot(s, color=color.orange)

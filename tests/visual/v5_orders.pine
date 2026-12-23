@@ -1,0 +1,12 @@
+//@version=6
+strategy("zz visual 5 orders", shorttitle="Visual 5", overlay=true, behind_chart=false, initial_capital=1000000, default_qty_type=strategy.fixed, default_qty_value=2)
+int k = last_bar_index - bar_index
+if k == 200 or k == 100
+    strategy.entry("Long", strategy.long)
+if k == 180
+    strategy.close("Long", comment="Out")
+if k == 80 or k == 50
+    strategy.entry("Short", strategy.short)
+if k == 30
+    strategy.close_all(comment="Flat")
+plot(strategy.position_avg_price, "avg", style=plot.style_linebr, color=color.yellow)

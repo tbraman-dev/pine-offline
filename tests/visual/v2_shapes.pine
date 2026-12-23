@@ -1,0 +1,54 @@
+//@version=6
+indicator("zz visual 2 drawings", shorttitle="Visual 2", overlay=true, behind_chart=false, max_lines_count=200, max_boxes_count=100, max_polylines_count=50)
+float hi = ta.highest(high, 240)
+float lo = ta.lowest(low, 240)
+float u = (hi - lo) / 24
+row(float n) => hi - u * n
+col(int n) => bar_index - 230 + n * 20
+if barstate.islast
+    string[] st = array.from(line.style_solid, line.style_dashed, line.style_dotted)
+    for [i, s] in st
+        for w = 1 to 4
+            line.new(col(0), row(i * 2 + w * 0.5), col(3), row(i * 2 + w * 0.5), color=color.yellow, width=w, style=s)
+            line.new(col(3) + w * 4 + i * 20, row(0), col(3) + w * 4 + i * 20, row(6), color=color.aqua, width=w, style=s)
+            line.new(col(7) + w * 4, row(i * 2), col(9) + w * 4, row(i * 2 + 1.5), color=color.fuchsia, width=w, style=s)
+    line.new(col(0), row(8), col(2), row(7), color=color.white, style=line.style_arrow_right)
+    line.new(col(0), row(9), col(2), row(8), color=color.white, style=line.style_arrow_left, width=2)
+    line.new(col(0), row(10), col(2), row(9), color=color.white, style=line.style_arrow_both, width=3)
+    line.new(col(9), row(9), col(10), row(8.5), color=color.red, extend=extend.right)
+    string[] sz = array.from(size.tiny, size.small, size.normal, size.large, size.huge, size.auto)
+    for [i, s] in sz
+        box.new(col(3) + i * 14, row(7.5), col(3) + i * 14 + 12, row(10), border_color=color.white, border_width=i % 4 + 1, border_style=array.get(st, i % 3), bgcolor=color.new(color.blue, 70), text="Box", text_size=s, text_color=color.white)
+    string[] ha = array.from(text.align_left, text.align_center, text.align_right)
+    string[] va = array.from(text.align_top, text.align_center, text.align_bottom)
+    for i = 0 to 2
+        box.new(col(0) + i * 25, row(11), col(0) + i * 25 + 22, row(14), bgcolor=color.new(color.green, 60), border_color=na, text="Align me", text_size=size.small, text_color=color.white, text_halign=ha.get(i), text_valign=va.get(i))
+        box.new(col(4) + i * 25, row(11), col(4) + i * 25 + 22, row(14), bgcolor=na, border_color=color.orange, text="wrap this long text please", text_size=size.normal, text_color=color.white, text_wrap=i == 1 ? text.wrap_auto : text.wrap_none, text_font_family=i == 2 ? font.family_monospace : font.family_default)
+    chart.point[] p = array.new<chart.point>()
+    chart.point[] q = array.new<chart.point>()
+    chart.point[] c = array.new<chart.point>()
+    for i = 0 to 8
+        p.push(chart.point.from_index(col(0) + i * 7, row(16 + (i % 2) * 2)))
+        q.push(chart.point.from_index(col(4) + i * 7, row(16 + (i % 3))))
+        c.push(chart.point.from_index(col(8) + int(math.round(20 * math.cos(i * 0.7))), row(17 + 1.5 * math.sin(i * 0.7))))
+    polyline.new(p, line_color=color.lime, line_width=2)
+    polyline.new(q, curved=true, line_color=color.red, line_style=line.style_dashed)
+    polyline.new(c, curved=true, closed=true, line_color=color.purple, fill_color=color.new(color.purple, 70), line_width=3)
+    l1 = line.new(col(0), row(20), col(3), row(21), color=color.gray)
+    l2 = line.new(col(0), row(23), col(3), row(22), color=color.gray)
+    linefill.new(l1, l2, color.new(color.orange, 70))
+    table a = table.new(position.top_right, 3, 3, bgcolor=color.new(color.black, 20), frame_color=color.white, frame_width=2, border_color=color.gray, border_width=1)
+    for r = 0 to 2
+        for k = 0 to 2
+            a.cell(k, r, "c" + str.tostring(k) + " r" + str.tostring(r), text_color=color.white, bgcolor=r == 0 ? color.blue : na)
+    table b = table.new(position.bottom_right, 2, 4)
+    b.cell(0, 0, "Merged title", text_color=color.white, bgcolor=color.maroon, text_size=size.large)
+    b.merge_cells(0, 0, 1, 0)
+    b.cell(0, 1, "tiny", text_size=size.tiny, text_color=color.white, bgcolor=color.navy)
+    b.cell(1, 1, "small", text_size=size.small, text_color=color.white, bgcolor=color.teal, text_halign=text.align_left)
+    b.cell(0, 2, "normal", text_size=size.normal, text_color=color.white, bgcolor=color.navy)
+    b.cell(1, 2, "two\nlines", text_size=size.normal, text_color=color.white, bgcolor=color.teal, text_halign=text.align_right)
+    b.cell(0, 3, "size 11", text_size=11, text_color=color.white, bgcolor=color.navy, text_formatting=text.format_bold)
+    b.cell(1, 3, "w 6 h 4", width=6, height=4, text_color=color.white, bgcolor=color.teal, text_valign=text.align_top)
+    table d = table.new(position.middle_center, 1, 1)
+    d.cell(0, 0, "middle", text_size=size.huge, text_color=color.white)

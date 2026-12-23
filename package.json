@@ -1,0 +1,27 @@
+{
+  "name": "pine-offline",
+  "version": "0.1.0",
+  "description": "Offline compile checker, test runner and MCP server for Pine Script v6. Not affiliated with TradingView.",
+  "license": "AGPL-3.0-only",
+  "private": true,
+  "type": "module",
+  "engines": {
+    "node": ">=24"
+  },
+  "bin": {
+    "pine-offline": "pine.mjs"
+  },
+  "scripts": {
+    "test": "node tests/compile_test.mjs && node tests/run_test.mjs && node tests/agents_test.mjs && node tests/mcp_test.mjs"
+  },
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/tbraman-dev/pine-offline.git"
+  },
+  "dependencies": {
+    "@luxalgo/vela": "0.8.2",
+    "@luxalgo/vela-pinets": "0.3.6",
+    "lightweight-charts": "5.4.0",
+    "pinets": "0.13.1"
+  }
+}

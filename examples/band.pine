@@ -1,0 +1,8 @@
+//@version=6
+indicator("Band", overlay = true)
+int len = input.int(20, "Length")
+float mid = ta.sma(close, len)
+float dev = 2 * ta.stdev(close, len)
+plot(mid, "Mid", color.orange)
+plot(mid + dev, "Upper", color.blue)
+plot(mid - dev, "Lower", color.blue)

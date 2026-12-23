@@ -1,0 +1,2554 @@
+Made-up Pine v6 snippets. One block each, split by a line "---". The header (version + indicator) is added unless the block starts with //@version.
+compile_expected.json holds the lines that must give an error. Run: node tests/compile_test.mjs
+---
+x = foo + 1
+plot(x)
+---
+x = ta.smaa(close, 5)
+---
+plot(close, colour=color.red)
+---
+int x = "a"
+---
+x = math.max(close, open
+plot(x)
+---
+if close > open
+x = 1
+---
+x = 1
+x = 2
+---
+y := 3
+---
+x = ta.sma(close)
+---
+x = 1
+if x
+    label.new(bar_index, high, "a")
+---
+if close > open
+    plot(close)
+---
+bool b = na
+---
+x = ta.ema(close, bar_index)
+---
+var g = 0
+f() =>
+    g := g + 1
+    g
+plot(f())
+---
+plot(close, transp=50)
+---
+plot(close, style=plot.style_lines)
+---
+a = array.new<float>()
+a.pushh(1.0)
+---
+if false
+    label.new(bar_index, high, zzz)
+---
+x = "a" + 1
+---
+x = 1
+---
+x = close > open ? 1 : "a"
+---
+type P
+    int a
+p = P.new(1)
+plot(p.b)
+---
+var x = 5
+y = x
+plot(close, linewidth=x)
+---
+var int x = 5
+var a = array.new<int>()
+z = a
+w = a.size()
+---
+x = 5
+if close > open
+    x := 6
+y = x
+---
+x = 5
+y = x + 1
+z = x / 2
+w = 5 / 2
+q = 5 % 2
+r = -x
+s = x * 1.5
+---
+x = input.int(3)
+y = x + 1
+z = x > 2
+w = not z
+q = z and true
+r = x + bar_index
+---
+x = close[1]
+y = x > 1 ? 1 : 2.5
+z = true ? 1 : 2
+w = input.bool(true) ? 1 : 2
+---
+x = 5[1]
+---
+x = 5
+y = x[1]
+---
+x = na
+---
+float x = na
+int y = na
+color c = na
+string s = na
+line l = na
+---
+x = close == na
+---
+x = close != na
+---
+x = "a" == "b"
+y = color.red == color.blue
+z = true == false
+---
+x = "a" == 1
+---
+x = "a" < "b"
+---
+x = true > false
+---
+x = close and true
+---
+x = not close
+---
+x = bar_index ? 1 : 2
+---
+bool b = 1
+---
+int i = 1.5
+---
+int i = close
+---
+float f = 1
+g = f
+---
+float f = "a"
+---
+string s = 1
+---
+color c = 1
+---
+color c = #FF0000
+d = #FF000080
+---
+x = 1
+x := 1.5
+---
+x = 1.5
+x := 1
+---
+x = 1
+x := "a"
+---
+x = 1
+x += 1
+x -= 1
+x *= 2
+x /= 2
+---
+int x = 1
+x /= 2
+---
+s = "a"
+s += "b"
+---
+s = "a"
+s -= "b"
+---
+x = "a" - "b"
+---
+x = -"a"
+---
+x = -true
+---
+x = if close > open
+    1
+else
+    2.5
+y = if close > open
+    1
+---
+x = if close > open
+    1
+else
+    "a"
+---
+if close > open
+    1
+else
+    "a"
+---
+x = if close > open
+    "a"
+y = if close > open
+    true
+---
+x = switch
+    close > open => 1
+    close < open => 2
+    => 3
+y = switch syminfo.ticker
+    "A" => 1
+    "B" => 2
+---
+x = switch
+    close > open => 1
+    => "a"
+---
+x = switch bar_index
+    "a" => 1
+---
+x = switch
+    close => 1
+---
+switch
+    close > open => label.new(bar_index, high)
+    => line.new(0, close, 1, close)
+---
+switch
+    close > open =>
+        y = 1
+        label.new(bar_index, high)
+    =>
+        line.new(0, close, 1, close)
+---
+x = 0
+for i = 0 to 10
+    x += i
+---
+x = 0.0
+for i = 0 to 10 by 2
+    if i == 4
+        continue
+    if i > 8
+        break
+    x += i
+---
+for i = 0 to "a"
+    x = i
+---
+for i = 0 to 10
+    i := 5
+---
+x = for i = 0 to 10
+    i * 2
+---
+a = array.from(1, 2, 3)
+s = 0
+for v in a
+    s += v
+for [i, v] in a
+    s += i * v
+---
+for v in close
+    x = v
+---
+m = map.new<string, float>()
+for [k, v] in m
+    label.new(bar_index, v, k)
+---
+m = matrix.new<float>(2, 2)
+for r in m
+    x = r.sum()
+---
+i = 0
+while i < 10
+    i += 1
+---
+while 1
+    x = 1
+---
+break
+---
+continue
+---
+if true
+    break
+---
+f(x) => x + 1
+y = f(1)
+z = f(close)
+w = f("a")
+---
+f(x) => x + 1
+y = f(true)
+---
+f(x, y = 2) => x + y
+a = f(1)
+b = f(1, 3)
+c = f(1, y = 3)
+d = f(x = 1)
+---
+f(x, y) => x + y
+a = f(1)
+---
+f(x) => x
+a = f(1, 2)
+---
+f(x) => x
+a = f(z = 1)
+---
+f(int x) => x
+a = f(1.5)
+---
+f(float x) => x
+a = f(1)
+b = f(close)
+---
+f(simple int x) => ta.ema(close, x)
+a = f(5)
+b = f(bar_index)
+---
+f(int x) => ta.ema(close, x)
+a = f(5)
+---
+f(int x) => ta.ema(close, x)
+a = f(bar_index)
+---
+f(x) => ta.ema(close, x)
+a = f(bar_index)
+---
+f(x) =>
+    y = x * 2
+    [x, y]
+[a, b] = f(close)
+---
+f(x) =>
+    [x, x]
+[a, b, c] = f(close)
+---
+f(x) =>
+    [x, x]
+a = f(close)
+---
+[a, b] = close
+---
+[a, b] = [1, "x"]
+c = a
+d = b
+---
+[_, b] = ta.supertrend(3, 10)
+[_, _, c] = ta.macd(close, 12, 26, 9)
+---
+[a, a] = ta.supertrend(3, 10)
+---
+a = 1
+[a, b] = ta.supertrend(3, 10)
+---
+f() =>
+    g()
+g() => 1
+x = f()
+---
+f(x) =>
+    x > 0 ? f(x - 1) : 0
+y = f(3)
+---
+f(x) =>
+    x := x + 1
+    x
+y = f(1)
+---
+f(x) =>
+    plot(x)
+f(close)
+---
+f(x) =>
+    y = input.int(1)
+    y
+z = f(1)
+---
+if close > open
+    x = input.int(1)
+---
+if close > open
+    f(x) => x
+---
+f() =>
+    var int n = 0
+    n += 1
+    n
+x = f()
+---
+f(x) =>
+    if x > 1
+        1
+    else
+        "a"
+y = f(close)
+---
+f(x) =>
+    if x > 1
+        label.new(bar_index, high)
+f(close)
+---
+f(x) =>
+    y = x
+z = f(1)
+---
+f() =>
+    z = 1
+    z := 2
+x = f()
+---
+f() => label.new(bar_index, high, "a")
+l = f()
+l.set_text("b")
+---
+f(string s, int n) => s + str.tostring(n)
+x = f("a", 1)
+y = f(1, "a")
+---
+f(x) => x
+f(x) => x + 1
+---
+f(int x) => x
+f(string x) => x
+y = f(1)
+z = f("a")
+---
+x = 1
+if true
+    x = 2
+    y = x
+---
+if true
+    y = 1
+z = y
+---
+if true
+    y = 1
+    y = 2
+---
+close = 5
+---
+color = 5
+x = color.red
+---
+plot = 5
+---
+high = close
+plot(high)
+---
+ta = 1
+---
+label = label.new(bar_index, high)
+---
+if = 1
+---
+and = 1
+---
+type = 1
+---
+text = "a"
+---
+range = 1
+---
+catch = 1
+---
+_x = 1
+x_1 = 2
+X = 3
+---
+1x = 1
+---
+type P
+    int a
+    float b = 1.5
+    string c = "x"
+p = P.new()
+q = P.new(1)
+r = P.new(a = 1, c = "z")
+s = p.copy()
+t = p.a
+u = p.b
+p.b := 3
+p.a += 1
+---
+type P
+    int a
+p = P.new("a")
+---
+type P
+    int a
+p = P.new(1, 2)
+---
+type P
+    int a
+p = P.new(b = 1)
+---
+type P
+    int a
+p = P.new(1)
+p.a := "a"
+---
+type P
+    int a
+p = P.new(1)
+p.z := 1
+---
+type P
+    int a
+P p = na
+var P q = na
+if na(p)
+    q := P.new(2)
+x = q.a
+---
+type P
+    int a
+var P p = P.new(1)
+f() =>
+    p.a := 2
+    p.a
+x = f()
+---
+type P
+    int a
+p = P.new(1)
+x = p[1].a
+---
+type P
+    int a
+p = P.new(1)
+x = (p[1]).a
+y = p.a[1]
+---
+type P
+    int a
+    P next
+p = P.new(1)
+p.next := P.new(2)
+x = p.next.a
+---
+type P
+    Q z
+---
+type P
+    int a
+    int a
+---
+type P
+    int a
+type P
+    int b
+---
+type P
+    int a
+    array<float> l
+a = array.new<P>()
+a.push(P.new(1, array.new<float>()))
+x = a.get(0).a
+y = a.get(0).l.size()
+for e in a
+    e.a := 2
+    e.l.push(1)
+---
+type P
+    int a
+method inc(P this, int n = 1) =>
+    this.a += n
+    this
+p = P.new(1)
+p.inc()
+q = p.inc(2).inc()
+inc(p)
+---
+type P
+    int a
+method inc(P this) => this.a
+x = close
+x.inc()
+---
+method dbl(float x) => x * 2
+y = close.dbl()
+z = dbl(close)
+w = (close + 1).dbl()
+---
+method m(x) => x
+---
+enum E
+    a
+    b = "Bee"
+x = E.a
+y = x == E.b
+z = str.tostring(E.b)
+w = input.enum(E.a, "t")
+v = w == E.a ? 1 : 2
+---
+enum E
+    a
+x = E.c
+---
+enum E
+    a
+E x = E.a
+E y = na
+---
+enum E
+    a
+enum F
+    a
+x = E.a == F.a
+---
+enum E
+    a
+x = switch E.a
+    E.a => 1
+---
+enum E
+    a
+m = map.new<E, int>()
+m.put(E.a, 1)
+---
+a = array.new<float>(3, 0)
+b = array.new<int>(3, 1.5)
+---
+a = array.new<int>()
+a.push(1.5)
+---
+a = array.new<float>()
+a.push(1)
+a.push(na)
+x = a.get(0)
+y = a.max()
+---
+a = array.new<float>()
+a.push("a")
+---
+a = array.from(1, 2.5)
+x = a.get(0)
+---
+a = array.from(1, "a")
+---
+a = array.from(1, 2)
+x = a.get(0)
+b = a.copy()
+c = a.sum()
+d = a.avg()
+---
+float[] a = array.new_float()
+int[] b = array.new_int(2, 0)
+array<line> c = array.new<line>()
+line[] d = array.new_line()
+---
+array<int> a = array.new<float>()
+---
+array<float> a = array.new<int>()
+---
+a = array.new<float>()
+b = array.new<int>()
+a := b
+---
+a = array.new()
+---
+a = array.new<foo>()
+---
+a = array.new<array<float>>()
+---
+m = map.new<string, array<float>>()
+---
+m = map.new<string, int>()
+m.put("a", 1)
+x = m.get("a")
+y = m.contains("a")
+z = m.keys()
+w = m.put("b", 2.5)
+---
+m = map.new<string, int>()
+m.put(1, 1)
+---
+m = map.new<float, int>()
+m.put(1, 1)
+---
+m = matrix.new<float>(2, 2, 0)
+m.set(0, 0, 1)
+x = m.get(0, 0)
+y = m.row(0)
+z = m.mult(m)
+---
+a = array.new<float>()
+x = a[1]
+y = a.size()[1]
+---
+a = array.new<float>()
+x = a + 1
+---
+a = array.new<float>()
+if a
+    x = 1
+---
+l = line.new(0, close, 1, close)
+l.set_color(color.red)
+x = l.get_x1()
+line.delete(l)
+l.delete()
+l.foo()
+---
+l = label.new(bar_index, high, "a", style=label.style_label_down, size=size.small, textcolor=color.white)
+label.set_text(l, 5)
+---
+b = box.new(0, 1, 2, 3, bgcolor=na, border_color=na)
+b.set_right("a")
+---
+l = line.new(chart.point.now(1), chart.point.from_index(1, 2))
+p = chart.point.new(na, 1, 2.0)
+x = p.price
+y = p.index
+p.price := 5
+---
+x = label.new(bar_index, high, "a", xloc.bar_index, yloc.price, color.red, label.style_none, color.white, size.tiny, text.align_left, "tip")
+---
+x = label.new(bar_index, high, text="a", "b")
+---
+x = label.new(bar_index, high, text="a", text="b")
+---
+x = label.new(bar_index, high, x=1)
+---
+x = label.new(bar_index, high, size=10)
+---
+x = label.new(bar_index, high, text_formatting=text.format_bold + text.format_italic)
+---
+plot(close, display=display.all - display.status_line)
+plot(close, display=display.pane + display.data_window)
+---
+p1 = plot(close)
+p2 = plot(open)
+fill(p1, p2, color.red)
+h1 = hline(1)
+h2 = hline(2)
+fill(h1, h2, color.new(color.red, 50))
+---
+p1 = plot(close)
+h1 = hline(1)
+fill(p1, h1, color.red)
+---
+p = plot(close)
+x = p + 1
+---
+x = plot(close)
+x := plot(open)
+---
+hline(close)
+---
+plot("a")
+---
+plot(true)
+---
+plot(close > open ? close : na)
+plotshape(close > open)
+plotshape(close > open, "t", shape.triangleup, location.belowbar, color.red, size=size.small)
+bgcolor(close > open ? color.red : na)
+barcolor(na)
+---
+plot(close, "t", color.red, 2, plot.style_line, offset=bar_index)
+---
+s = str.tostring(close)
+plot(close, title=s)
+---
+t = input.string("a", "T", options=["a", "b"])
+u = input.string("a", "T", ["a", "b"])
+v = input.int(1, "T", minval=1, maxval=5, step=1)
+w = input.int(1, "T", 1, 5)
+x = input.float(1, "T", options=[1, 2.5])
+---
+t = input.string("a", "T", options=["b", "c"])
+---
+t = input.int(1.5, "T")
+---
+t = input.int(close)
+---
+n = input.int(5)
+m = input.int(n)
+---
+t = input.string("a", "T" + "x")
+---
+g = "grp"
+t = input.string("a", group=g)
+---
+t = input(5)
+u = input(close)
+v = input("a")
+w = input(true)
+x = input(1.5)
+y = input(color.red)
+---
+s = input.source(close, "src")
+y = ta.sma(s, 5)
+---
+tf = input.timeframe("D")
+x = request.security(syminfo.tickerid, tf, close)
+y = request.security(syminfo.tickerid, tf, [open, close])
+[a, b] = request.security(syminfo.tickerid, tf, [open, high > low])
+---
+x = request.security(syminfo.tickerid, "D", close, lookahead=barmerge.lookahead_on)
+y = request.security(syminfo.tickerid, "D", close, lookahead=true)
+---
+x = request.security_lower_tf(syminfo.tickerid, "1", close)
+y = x.size()
+[a, b] = request.security_lower_tf(syminfo.tickerid, "1", [open, time])
+z = a.get(0)
+---
+f() => [open, close]
+[a, b] = request.security(syminfo.tickerid, "D", f())
+---
+if close > open
+    x = request.security(syminfo.tickerid, "D", close)
+---
+x = time("D")
+y = time("5", "0930-1600")
+z = time("5", "0930-1600", "America/New_York")
+w = na(time("5", "0930-1600:23456"))
+---
+x = time(timeframe.period)
+y = time + 1
+z = time_close
+---
+x = hour(time, "America/New_York")
+y = hour
+z = dayofweek == dayofweek.monday
+---
+x = timestamp("America/New_York", 2024, 1, 2, 9, 30)
+y = timestamp(2024, 1, 2)
+z = timestamp("2024-01-02")
+---
+alertcondition(close > open, "t", "m")
+alert("m", alert.freq_once_per_bar)
+---
+alertcondition(close > open, "t", str.tostring(close))
+---
+if close > open
+    alertcondition(true)
+---
+x = close > open ?
+     1 : 2
+---
+x = close > open
+     ? 1
+     : 2
+---
+x = close +
+  open
+---
+x = close +
+    open
+---
+x = math.max(
+    close,
+    open)
+---
+x = math.max(
+     close,
+     open
+     )
+---
+x = math.max(
+close,
+open)
+---
+x = close > open and
+     open > 1 and
+     high > 1
+---
+x = 1, y = 2
+---
+x = 1, y = 2,
+---
+if close > open
+  x = 1
+---
+if close > open
+      x = 1
+---
+if close > open
+	x = 1
+---
+if close > open
+    x = 1
+      y = 2
+---
+if close > open
+        x = 1
+---
+  x = 1
+---
+if close > open
+    if high > low
+        x = 1
+    y = 2
+z = 3
+---
+if close > open x = 1
+---
+if close > open
+---
+f(x) =>
+---
+f(x) => a = x, b = a + 1, b * 2
+y = f(1)
+---
+x = (close + open
+---
+x = close + open)
+---
+x = [1, 2
+---
+x = close ++ open
+---
+x = close open
+---
+x = * 2
+---
+x = 'single' + "double"
+y = "esc \" q"
+---
+x = "unclosed
+---
+x = 1.5e3
+y = .5
+z = 5.
+w = 1e-5
+---
+x = @
+---
+x == 1
+---
+close
+---
+1 + 2
+---
+"a"
+---
+x = close > open > 1
+---
+x = 1 < 2 == true
+---
+x = not true and false or true
+---
+x = (close > open) ? color.red : color.blue
+y = color.new(x, 50)
+z = color.new(color.red, 50)
+---
+x = close > open ? close : na
+y = close > open ? na : na
+---
+bool x = close > open ? true : na
+---
+x = close > open ? true : na
+---
+x = nz(close > open)
+---
+x = na(close > open)
+---
+x = fixnan(close > open)
+---
+x = nz(close[1], 0)
+y = nz(bar_index, 1.5)
+z = nz(bar_index)
+---
+x = int(close)
+y = float(1)
+z = bool(1)
+w = int(na)
+v = string(na)
+u = color(na)
+---
+x = str.format("{0} {1}", close, "a")
+y = str.tostring(close, "#.##")
+z = str.tostring(true)
+w = str.tostring(color.red)
+---
+x = str.length(5)
+---
+x = math.round(close)
+y = math.round(close, 2)
+z = math.abs(-5)
+w = math.max(1, 2)
+v = math.max(1, 2.5, close)
+u = math.sqrt(4)
+t = math.floor(5.5)
+s = math.sign(-2)
+---
+x = ta.highest(5)
+y = ta.highest(high, 5)
+z = ta.change(close)
+w = ta.change(bar_index)
+v = ta.change(close > open)
+u = ta.valuewhen(close > open, bar_index, 0)
+---
+x = ta.crossover(close, 5)
+y = ta.barssince(x)
+z = ta.vwap(close)
+w = ta.vwap
+v = ta.tr
+u = ta.tr(true)
+---
+x = ta.sma("a", 5)
+---
+x = ta.sma(close, 5.5)
+---
+x = ta.sma(close, close)
+---
+var line l = na
+if barstate.islast
+    l.delete()
+    l := line.new(bar_index, close, bar_index + 1, close)
+---
+var l = na
+---
+var float x = na, var float y = na
+---
+var x = close
+varip y = 0
+y := y + 1
+---
+varip int z = 0
+---
+const int C = 5
+y = C
+---
+const int C = bar_index
+---
+const int C = 5
+C := 6
+---
+simple int s = 5
+series int t = 5
+y = s
+z = t
+---
+simple int s = bar_index
+---
+input int s = 5
+---
+series float s = close
+---
+var int x = 1.5
+---
+table t = table.new(position.top_right, 2, 2)
+t.cell(0, 0, "a", text_color=color.white)
+table.cell(t, 0, 1, str.tostring(close), text_size=size.small)
+if barstate.islast
+    t.cell(1, 1, "x", bgcolor=#112233)
+---
+x = strategy.long
+---
+strategy.entry("a", strategy.long)
+---
+//@version=6
+strategy("s")
+strategy.entry("a", strategy.long)
+strategy.exit("x", "a", stop=1, limit=2)
+strategy.close("a")
+x = strategy.position_size
+y = strategy.opentrades
+z = strategy.opentrades.entry_price(0)
+---
+//@version=6
+strategy("s")
+strategy.exit("x", "a")
+---
+//@version=6
+strategy("s")
+strategy.entry("a", "long")
+---
+//@version=6
+strategy("s")
+strategy.entry("a", strategy.long, when=close > open)
+---
+//@version=6
+x = 1
+plot(x)
+---
+//@version=6
+indicator("a")
+indicator("b")
+plot(close)
+---
+//@version=6
+indicator("a")
+x = 1
+---
+//@version=6
+indicator(title="a", overlay=true, max_lines_count=500)
+plot(close)
+---
+//@version=6
+indicator("a", overlay="b")
+plot(close)
+---
+//@version=6
+indicator("a", max_lines=5)
+plot(close)
+---
+//@version=6
+x = "t"
+indicator(x)
+plot(close)
+---
+//@version=6
+library("a")
+export f(x) => x
+---
+//@version=6
+library("a")
+export f(int x) => x
+---
+//@version=6
+library("a")
+// @type t
+export type P
+    int a
+export method m(P p) => p.a
+export enum E
+    q
+---
+x = 1 // comment
+// full comment
+    // odd indent comment
+if true // c
+
+    y = 1
+
+    // inner
+
+    z = 2
+w = 3
+---
+//#region a
+x = 1
+//#endregion
+---
+x = log.info("a {0}", close)
+---
+log.info("a {0}", close)
+log.info(str.tostring(1))
+log.warning(close)
+---
+runtime.error("a")
+runtime.error(5)
+---
+x = close
+x[1] := 5
+---
+a = array.new<float>(5)
+a[0] := 5
+---
+x = close.foo
+---
+x = syminfo.foo
+---
+x = foo.bar(1)
+---
+x = ta.sma
+---
+x = math
+---
+x = close(1)
+---
+x = 5
+y = x(1)
+---
+x = close[-1]
+---
+x = close[bar_index]
+---
+x = close[1.5]
+---
+x = close["a"]
+---
+x = close[1][2]
+---
+x = (close - open)[1]
+y = ta.sma(close, 5)[1]
+---
+x = label.new(bar_index, high)[1]
+---
+x = color.red[1]
+---
+l = label.new(bar_index, high)
+x = l[1]
+label.delete(l[1])
+(l[1]).delete()
+---
+l = label.new(bar_index, high)
+l[1].delete()
+---
+f(x) =>
+    var array<float> a = array.new<float>()
+    a.push(x)
+    if a.size() > 5
+        a.shift()
+    a
+y = f(close)
+z = y.get(0)
+---
+f(array<float> a) => a.size()
+x = f(array.new<int>())
+---
+f(array<float> a) => a.size()
+x = f(array.new<float>())
+---
+f(a) => a.size()
+x = f(array.new<float>())
+y = f(close)
+---
+f(a) => a.foo()
+---
+f(a) => a + zzz
+---
+f(a) => ta.smaa(a)
+---
+f(a) =>
+    int b = "x"
+    b
+---
+f(a) => "x" - 1
+---
+f(line l) => l.get_x1()
+x = f(na)
+---
+f(float x = na) => x
+y = f()
+---
+f(int x = 5, y) => x
+---
+f(const int x) => x
+y = f(5)
+z = f(bar_index)
+---
+f(series int x) => x
+y = f(5)
+---
+f(x) =>
+    switch x
+        1 => "a"
+        2 => "b"
+        => "c"
+y = f(2)
+---
+x = switch input.string("a")
+    "a" => color.red
+    "b" => color.blue
+plot(close, color=x)
+---
+x = input.int(5)
+y = x == 5 ? 10 : 20
+z = ta.ema(close, y)
+---
+x = input.string("a")
+y = switch x
+    "a" => 5
+    => 10
+z = ta.ema(close, y)
+---
+x = input.bool(true)
+y = if x
+    5
+else
+    10
+z = ta.ema(close, y)
+---
+len = 5
+len := 10
+z = ta.ema(close, len)
+---
+len = barstate.isfirst ? 5 : 10
+z = ta.ema(close, len)
+---
+a = array.from(5, 10)
+z = ta.ema(close, a.get(0))
+---
+type P
+    int a
+p = P.new(5)
+z = ta.ema(close, p.a)
+---
+x = timeframe.in_seconds()
+y = timeframe.in_seconds("D") / 60
+z = ta.ema(close, y)
+---
+x = close > open ? 1 : 0
+x := x == 1 ? 2 : 3
+y = x > 1
+---
+x = 10
+x := na
+---
+b = true
+b := na
+---
+s = "a"
+s := na
+---
+x = array.new<bool>(3, na)
+---
+x = array.new<bool>(3)
+---
+type P
+    bool b
+p = P.new(na)
+---
+type P
+    bool b = na
+---
+f(bool b = na) => b
+---
+f() =>
+    if close > open
+        true
+x = f()
+---
+x = math.max(1)
+---
+x = math.sum(close, 5)
+y = math.avg(close, open)
+---
+import TradingView/ta/7
+x = ta.sma(close, 5)
+---
+import TradingView/ta/7 as tv
+x = tv.ema2(close, 5)
+---
+x = close
+    + open
+---
+x = close + // c
+     open
+---
+x = str.format("a
+     b")
+---
+plot(close,
+     title = "a", // c
+     color = color.red)
+---
+plot(close,
+     title = "a",
+
+     color = color.red)
+---
+x = array.from(
+     1,
+     2
+     )
+y = x.get(0)
+---
+if close > open
+    x = math.max(
+         close,
+         open)
+    y = x
+---
+if close > open
+    x = math.max(
+        close,
+        open)
+    y = x
+---
+if (close > open)
+    x = 1
+else if (close < open)
+    x = 2
+else
+    x = 3
+---
+if close > open
+    x = 1
+elseif close < open
+    x = 2
+---
+else
+    x = 1
+---
+x = close > open ? 1 : close < open ? 2 : 3
+---
+x = close > open ? 1
+---
+x =
+---
+x =
+     5
+---
+x :=
+---
+float x
+---
+int x, int y = 5
+---
+max_bars_back(close, 500)
+---
+x = na
+y = na + 1
+---
+x = na(na)
+---
+plot(na)
+---
+float x = close, y = open
+---
+t = close > open ? "a" : "b"
+plotshape(true, text=t)
+---
+t = input.string("a")
+plotshape(true, text=t)
+---
+c = color.rgb(1, 2, 3)
+d = color.rgb(1, 2, 3, 50)
+e = color.from_gradient(close, 1, 2, color.red, color.blue)
+f = color.r(c)
+---
+x = volume
+y = ohlc4
+z = last_bar_index
+w = timenow
+---
+line.all.size()
+x = line.all
+y = x.size()
+---
+a = label.all
+for l in a
+    l.delete()
+---
+pl = polyline.new(array.from(chart.point.now(1), chart.point.now(2)), closed=true)
+pl.delete()
+---
+a = array.new<chart.point>()
+a.push(chart.point.from_time(time, close))
+pl = polyline.new(a)
+---
+ff = request.footprint(100)
+v = ff.delta()
+r = ff.poc()
+u = r.up_price()
+---
+x = 3 * (2 + 1) % 4
+y = 7 / 2
+z = int(7 / 2)
+---
+x = 1
+y = x > 0 and x < 5 or x == 10
+---
+x = 1
+y = x > 0 && x < 5
+---
+x = !true
+---
+x = close; y = 1
+---
+{x = 1}
+---
+x = close ? 1 : 2
+---
+x = iff(close > open, 1, 2)
+---
+study("a")
+---
+x = security(syminfo.tickerid, "D", close)
+---
+x = sma(close, 5)
+---
+x = color.new(#FF0000, 50)
+y = #FFF
+---
+export f(x) => x
+---
+f = 5
+f(x) => x
+y = f(1)
+z = f
+---
+f(x) =>
+    x2 = x * 2
+    if x2 > 5
+        x2 := 5
+    x2
+y = f(1)
+z = f(1.5)
+---
+f(x) =>
+    float r = na
+    for i = 0 to 5
+        r := nz(r) + x[i]
+    r
+y = f(close)
+---
+f(x) =>
+    g = 1
+    g(y) => y
+    x
+---
+f(x) =>
+    [a, b] = [x, 1]
+    a + b
+y = f(close)
+---
+f(x) =>
+    [a, b] = x
+    a
+y = f(close)
+---
+type A
+    float x = 1 + 2
+---
+type A
+    float x = close
+---
+type A
+    varip int n = 0
+a = A.new()
+---
+type A
+    int n
+var array<A> l = array.new<A>()
+if barstate.isfirst
+    l.push(A.new(1))
+if l.size() > 0
+    A z = l.last()
+    z.n := 5
+    q = l.get(0).n
+---
+type A
+    int n
+x = A.n
+---
+type A
+    int n
+x = A
+---
+type A
+    int n
+a = A.new(1)
+b = a == a
+---
+type A
+    int n
+a = A.new(1)
+b = na(a) ? A.new(2) : a
+c = b.n
+---
+type A
+    int n
+type B
+    int n
+x = close > open ? A.new(1) : B.new(1)
+---
+l1 = line.new(0, 1, 2, 3)
+l2 = label.new(0, 1)
+l1 := l2
+---
+l1 = line.new(0, 1, 2, 3)
+x = l1 == l1
+---
+x = close
+y = x
+y := y[1] + 1
+---
+catch = 1
+class = 1
+do = 1
+ellipse = 1
+in = 1
+is = 1
+polygon = 1
+range = 1
+return = 1
+struct = 1
+text = 1
+throw = 1
+try = 1
+---
+to = 1
+---
+by = 1
+---
+enum = 1
+---
+method = 1
+---
+int = 5
+float = 2
+string = 4
+array = 3
+line = 3
+series = 3
+simple = 4
+const = 4
+import_ = 3
+---
+import = 3
+---
+export = 3
+---
+void = 1
+null = 1
+this = 1
+self = 1
+static = 1
+new = 1
+default = 1
+case = 1
+let = 1
+---
+if close > open
+    close
+    x = 1
+---
+if close > open
+    x = 1
+    close + 1
+---
+close > open ? label.new(bar_index, high) : na
+---
+close > open ? alert("a") : alert("b")
+---
+f(x) =>
+    x + 1
+    x + 2
+y = f(1)
+---
+x = close[
+    1]
+---
+[a,
+    b] = ta.supertrend(3, 10)
+---
+x = str.tostring(array.from(1, 2))
+y = str.tostring(matrix.new<float>(2, 2))
+---
+x = str.tostring(line.new(0, 1, 2, 3))
+---
+x = nz("a")
+---
+x = nz("a", "b")
+---
+x = na("a")
+y = na(line.new(0, 1, 2, 3))
+z = na(color.red)
+w = na(array.new<float>())
+---
+f(x) =>
+    x = 1
+    x
+y = f(2)
+---
+f(int a) =>
+    if a > 1
+        label.new(bar_index, high)
+    else
+        x = 1
+f(1)
+---
+f(int a) =>
+    if a > 1
+        alert("a")
+    else
+        1
+f(1)
+---
+f(label l, int a) =>
+    if a > 1
+        l.set_x(a)
+    else
+        l.set_text("a")
+f(label.new(0, 0), 1)
+---
+var n = 0
+if close > open
+    n := 1
+else
+    label.new(bar_index, high)
+---
+x = if close > open
+    true
+else
+    na
+---
+x = if close > open
+    alert("a")
+---
+x = if close > open
+    alert("a")
+else
+    5
+---
+f(float a) =>
+    a > 5 ? 1 : na
+x = f(close)
+---
+f(int x) => ta.ema(close, x * 2)
+y = f(5)
+---
+f(int x) => ta.ema(close, x * 2)
+y = f(bar_index)
+---
+f(int x) =>
+    y = x
+    ta.ema(close, y)
+z = f(bar_index)
+---
+f(string s) => input.string(s)
+x = f("a")
+---
+f(string s) => input.string("a", s)
+x = f("b")
+---
+f(string s) => request.security(s, "D", close)
+x = f("b")
+---
+f(int x) =>
+    var y = 0
+    y := x
+    y
+z = f(1)
+---
+x = 0
+f() => x + 1
+y = f()
+---
+f() => zz + 1
+zz = 5
+---
+x = close
+y = x ? 1 : 2
+---
+x = 1
+for i = 0 to 5
+    x := x + 1
+y = ta.ema(close, x)
+---
+x = 1
+if barstate.islast
+    x := 2
+y = ta.ema(close, x)
+---
+x = 1
+while x < 5
+    x += 1
+y = ta.ema(close, x)
+---
+x = 1
+y = ta.ema(close, x)
+if close > open
+    x := 2
+---
+x = array.new<float>(5, 0.0)
+y = x.avg() > 1 ? x.get(0) : na
+---
+a = array.new<string>()
+a.sort()
+b = a.join(",")
+c = a.includes("a")
+---
+a = array.new<string>()
+b = a.avg()
+---
+a = array.new<line>()
+for l in a
+    line.delete(l)
+a.clear()
+b = a.size() > 0 ? a.last() : na
+---
+a = array.from(1, 2, 3)
+a.set(0, 1.5)
+---
+a = array.from(close, 1)
+b = a.sort_indices(order.descending)
+c = a.slice(0, 1)
+d = a.stdev()
+---
+type P
+    array<float> v
+    map<string, int> m
+p = P.new(array.new<float>(), map.new<string, int>())
+p.v.push(1)
+p.m.put("a", 1)
+x = p.m.get("a")
+p.v := array.new<float>(5)
+---
+type P
+    float v
+f(P p) =>
+    p.v := 5
+    p
+x = f(P.new())
+y = x.v
+---
+type P
+    float v = na
+    color c = color.red
+    string s = "a"
+    int n = -1
+    bool b = false
+p = P.new(s = "q")
+---
+type P
+    label l
+p = P.new()
+p.l.set_text("a")
+label.delete(p.l)
+p.l := na
+---
+type P
+    int n
+ps = array.new<P>(5)
+ps.get(0).n := 5
+---
+type P
+    int n
+p = P.new(1)
+q = p.n == 1 ? p : na
+---
+type P
+    int n
+f(P[] a) => a.size()
+x = f(array.new<P>())
+---
+x = close > open and not na(close[1])
+y = not (close > open)
+z = -close + +open
+---
+x = close
+if x > 1 and
+     x < 5
+    y = 1
+---
+x = close
+if (x > 1
+     and x < 5)
+    y = 1
+---
+x = close
+if (x > 1
+    and x < 5)
+    y = 1
+---
+x = switch
+    close > 1 =>
+        1
+    =>
+        2
+---
+x = switch
+    close > 1 => 1
+    close > 2 =>
+        y = 5
+        y
+---
+f(x) => switch x
+    1 => "a"
+    => "b"
+y = f(1)
+---
+f(x) => if x > 1
+    1
+y = f(1)
+---
+f() =>
+    for i = 0 to 5
+        i
+x = f()
+---
+f() =>
+    [1, 2]
+[a, b] = f()
+c = ta.ema(close, a)
+---
+[a, b] = if close > open
+    [1, 2]
+else
+    [3, 4]
+---
+[a, b] = switch
+    close > open => [1, 2]
+    => [3, 4]
+---
+[a, b] = close > open ? [1, 2] : [3, 4]
+---
+f() => [1, "a", true]
+[a, b, c] = f()
+d = b + "x"
+e = c ? 1 : 2
+---
+f(int x) => [x, "a"]
+[a, b] = f(1)
+d = b + 1
+---
+[a, b] = f()
+---
+plot(close, "a", color = close > open ? color.red : color.green, linewidth = 2)
+plot(ta.sma(close, 5), color=color.new(color.red, 50), style=plot.style_linebr)
+---
+plot(close, linewidth=bar_index)
+---
+plot(close, color="red")
+---
+plotshape(close > open, style="circle", location=location.top)
+---
+plotshape(close > open, size=input.string("a"))
+---
+hline(50, color=close > open ? color.red : color.blue)
+---
+x = label.new(bar_index, high, style="foo")
+---
+x = label.new(bar_index, high, xloc=xloc.bar_times)
+---
+x = line.new(0, 1, 2, 3, width=1.5)
+---
+x = line.new(0, 1, 2, 3, style=line.style_solid, width=close > open ? 1 : 2)
+---
+x = line.new(0.5, 1, 2, 3)
+---
+x = box.new(0, 1, 2, 3, color.red, text_size=10)
+---
+x = table.new("top_left", 2)
+---
+x = request.security("A", "D", close, 5)
+---
+x = request.security("A", timeframe = "D", expression = ta.sma(close, 5), gaps = barmerge.gaps_off)
+---
+x = request.security("A", close, close)
+---
+x = request.security("A", "D")
+---
+type P
+    int n
+x = request.security("A", "D", P.new(1))
+y = x.n
+---
+x = input.int(5, "a", 1, 10, 1, "tip")
+y = input.float(1, step=0.1)
+z = input.color(color.red)
+w = input.bool(1)
+---
+x = input.string("a", options="a")
+---
+x = input.string("a", options=["a", 1])
+---
+x = input.int(5, options=[5, 6.5])
+---
+x = ta.valuewhen(close > open, close, 1.5)
+---
+x = math.max(close, "a")
+---
+x = math.abs("a")
+---
+x = color.new("red", 5)
+---
+x = str.format("{0}", array.from(1, 2))
+---
+x = str.format(5, "a")
+---
+x = str.replace("a", "b")
+---
+x = timestamp(2024, 1)
+---
+x = close + true
+---
+x = color.red + color.blue
+---
+x = "a" + na
+---
+x = 5 + na
+---
+x = close > na
+---
+x = na > 5 ? 1 : 2
+---
+x = true ? na : 5
+---
+x = line.new(0, 1, 2, 3)
+y = close > open ? x : na
+---
+var float[] a = array.new_float(0)
+var line[] b = array.new_line(0)
+a.push(close)
+---
+var a = array.new_float(0)
+a := array.new_int(0)
+---
+bool x = close > open
+x := close < open
+int y = 0
+y := int(close)
+y := close
+---
+var int x = na
+x := 5
+x += 1
+y = x + 1
+---
+float x = 5
+x := na
+x := 1
+x := "a"
+---
+x = 5
+x = x + 1
+---
+f() =>
+    x = 5
+    x = 6
+---
+var bool b = false
+b := close > open or b
+b := b[1]
+---
+import TradingView/ta/7
+import TradingView/ta/7 as q
+x = q.foo(1)
+y = ta.foo(1)
+---
+//@version=6
+indicator("a", "b", true, format.price, 2)
+//@function doc
+//@param x doc
+f(x) => x
+plot(f(close))
+---
+//@version=6
+indicator("a", max_bars_back = 5 * 100)
+plot(close)
+---
+//@version=6
+strategy("s", overlay=true, default_qty_type=strategy.fixed, default_qty_value=1, commission_type=strategy.commission.cash_per_contract, commission_value=2.5, margin_long=0)
+if close > open
+    strategy.entry("a", strategy.long, qty=1, comment="c")
+strategy.close_all()
+strategy.entry("a", true)
+---
+//@version=6
+strategy("s")
+strategy.entry("a", close > open ? strategy.long : strategy.short)
+strategy.exit("a", trail_points=5, trail_offset=5)
+strategy.risk.max_position_size(5)
+---
+alert("a", "once")
+---
+alert(close)
+---
+alertcondition(close)
+---
+alertcondition(close > open, title="a" + "b", message="x")
+---
+x = time - time[1]
+y = time > timestamp("2024-01-01") ? 1 : 0
+z = year(time) + month
+w = time("", "0930-1600")
+---
+x = dayofweek(time) == 5 ? "a" : "b"
+---
+x = syminfo.mintick * 5
+y = syminfo.ticker == "A"
+z = math.round(close / syminfo.mintick) * syminfo.mintick
+---
+x = math.round(5.5) + 0.5
+label.new(x, high)
+---
+label.new(bar_index + 5 / 2, high)
+label.new(math.floor(close), high)
+label.new(math.round(close), high)
+label.new(math.max(bar_index, 5), high)
+label.new(math.max(bar_index, 5.5), high)
+---
+label.new(int(close), high)
+label.new(close, high)
+---
+x = bar_index % 2 == 0
+y = bar_index / 2
+label.new(y, high)
+---
+x = input.source(close)
+y = x[1]
+plot(y, offset=-5)
+plot(y, offset=input.int(5))
+---
+x = input.time(timestamp("2024-01-01"))
+y = input.time(timestamp(2024, 1, 1))
+---
+x = input.enum(5)
+---
+enum E
+    a = "x"
+    b
+m = input.enum(E.a, "t", options = [E.a, E.b])
+x = switch m
+    E.a => 1
+    E.b => 2
+---
+enum E
+    a
+    a
+---
+type
+    int a
+---
+type P
+int a
+---
+x = 5 // a
+     + 5
+---
+x = 5,
+y = 6
+---
+if close > open
+    x = 5,
+    y = 6
+---
+if close > open // c
+    // c
+x = 5
+---
+x = (5
+y = 6
+---
+x = [5, 6]
+---
+f([5, 6])
+---
+x = ta
+---
+label.style_label_up = 5
+---
+x.y = 5
+---
+5 = x
+---
+var x
+---
+var x := 5
+---
+x =: 5
+---
+x = close[0] == close ? "a" : 'b'
+y = x == 'a'
+---
+x = not close > open
+---
+x = -close[1]
+y = -5 * 2
+---
+x = close > open == true and high > low != false
+---
+f (x) => x
+y = f (1)
+---
+f(x)=>x
+y = f( 1 )
+---
+f(x) =>
+
+    // c
+    x
+
+y = f(1)
+---
+f(a, b) =>
+    a + b
+x = f(1,
+  2)
+---
+x = close >
+ open
+---
+method foo(array<float> a) => a.size()
+x = array.new<float>()
+y = x.foo()
+z = array.new<int>()
+w = z.foo()
+---
+method foo(string s) => s + "a"
+x = "q".foo()
+y = syminfo.ticker.foo()
+---
+method foo(float s) => s
+method foo(int s) => s
+method foo(string s) => s
+x = 1.foo()
+---
+method push(array<float> a, int b, int c) => a.size()
+x = array.new<float>()
+x.push(1)
+x.push(1, 2)
+---
+x = label.new(bar_index, high)
+x.set_xy(bar_index, high).set_text("a")
+---
+x = label.new(bar_index, high).set_text("a")
+---
+polyline.new([chart.point.now(1)])
+---
+x = box.all.size() + box.all.get(0).get_top()
+---
+x = line(na)
+y = label(na)
+z = float(na)
+w = bool(na)
+---
+x = log.info
+---
+x = plot
+---
+var t = table.new(position.top_right, 1, 1)
+if barstate.islast
+    table.cell(t, 0, 0, close)
+---
+var t = table.new(position.top_right, 1, 1)
+t.cell(0, 0, "a", width=5, text_size=size.huge, text_halign=text.align_left, tooltip="t")
+t.merge_cells(0, 0, 1, 1)
+t.clear(0, 0)
+---
+x = ta.pivothigh(5, 5)
+y = ta.pivothigh(high, 5, 5)
+z = na(x) ? 1 : 2
+---
+[m, u, l] = ta.bb(close, 20, 2)
+[k, d] = ta.stoch(close, high, low, 5)
+---
+a = array.from(1, 2)
+x = 1
+for v in a
+    x := 2
+y = ta.ema(close, x)
+---
+var n = 1
+y = ta.ema(close, n)
+n := bar_index
+---
+f(int a) =>
+    if a > 1
+        label.new(bar_index, high)
+    else if a > 2
+        x = 1
+f(1)
+---
+f(int a) =>
+    for i = 0 to a
+        if i > 2
+            break
+        else
+            alert("a")
+f(1)
+---
+f(int a) =>
+    if a > 1
+        for i = 0 to a
+            alert("a")
+    else
+        5
+f(1)
+---
+f(array<float> a, bool b) =>
+    if b
+        a.push(1)
+    else
+        a.pop()
+f(array.new<float>(), true)
+---
+f(array<float> a, bool b) =>
+    if b
+        a.push(1)
+        true
+    else
+        false
+x = f(array.new<float>(), true)
+---
+type P
+    int n
+f(P p) =>
+    if p.n > 1
+        p.n := 2
+    else
+        alert("a")
+f(P.new(1))
+---
+x = str.tostring(label.new(0, 1))
+y = str.tostring(array.new<line>())
+---
+//@version=6
+indicator(title="a", shorttitle="a", overlay=true, format=format.price, precision=2, scale=scale.right, max_bars_back=500, timeframe="5", timeframe_gaps=true, explicit_plot_zorder=true, max_lines_count=1, max_labels_count=1, max_boxes_count=1, calc_bars_count=1, max_polylines_count=1, dynamic_requests=true, behind_chart=true)
+plot(close)
+---
+//@version=6
+indicator("a", "a", true, format.price, 2, scale.right, 500, "5", true, true, 1, 1, 1, 1, 1, true, true)
+plot(close)
+---
+//@version=6
+indicator("a", overlay="q")
+plot(close)
+---
+//@version=6
+indicator("a", precision="q")
+plot(close)
+---
+//@version=6
+indicator("a", scale="q")
+plot(close)
+---
+//@version=6
+indicator("a", max_bars_back="q")
+plot(close)
+---
+//@version=6
+indicator("a", timeframe_gaps="q")
+plot(close)
+---
+//@version=6
+indicator("a", explicit_plot_zorder="q")
+plot(close)
+---
+//@version=6
+indicator("a", max_lines_count="q")
+plot(close)
+---
+//@version=6
+indicator("a", max_labels_count="q")
+plot(close)
+---
+//@version=6
+indicator("a", max_boxes_count="q")
+plot(close)
+---
+//@version=6
+indicator("a", calc_bars_count="q")
+plot(close)
+---
+//@version=6
+indicator("a", max_polylines_count="q")
+plot(close)
+---
+//@version=6
+indicator("a", dynamic_requests="q")
+plot(close)
+---
+//@version=6
+indicator("a", behind_chart="q")
+plot(close)
+---
+//@version=6
+strategy(title="a", shorttitle="a", overlay=true, format=format.price, precision=2, scale=scale.right, pyramiding=1, calc_on_order_fills=true, calc_on_every_tick=true, max_bars_back=500, backtest_fill_limits_assumption=1, default_qty_type=strategy.fixed, default_qty_value=1.5, initial_capital=1.5, currency=currency.USD, slippage=1.5, commission_type=strategy.commission.percent, commission_value=1.5, process_orders_on_close=true, close_entries_rule="FIFO", margin_long=1.5, margin_short=1.5, explicit_plot_zorder=true, max_lines_count=1, max_labels_count=1, max_boxes_count=1, calc_bars_count=1, risk_free_rate=1.5, use_bar_magnifier=true, fill_orders_on_standard_ohlc=true, max_polylines_count=1, dynamic_requests=true, behind_chart=true)
+plot(close)
+---
+//@version=6
+strategy("a", "a", true, format.price, 2, scale.right, 1, true, true, 500, 1, strategy.fixed, 1.5, 1.5, currency.USD, 1.5, strategy.commission.percent, 1.5, true, "FIFO", 1.5, 1.5, true, 1, 1, 1, 1, 1.5, true, true, 1, true, true)
+plot(close)
+---
+//@version=6
+strategy("a", overlay="q")
+plot(close)
+---
+//@version=6
+strategy("a", precision="q")
+plot(close)
+---
+//@version=6
+strategy("a", scale="q")
+plot(close)
+---
+//@version=6
+strategy("a", pyramiding="q")
+plot(close)
+---
+//@version=6
+strategy("a", calc_on_order_fills="q")
+plot(close)
+---
+//@version=6
+strategy("a", calc_on_every_tick="q")
+plot(close)
+---
+//@version=6
+strategy("a", max_bars_back="q")
+plot(close)
+---
+//@version=6
+strategy("a", backtest_fill_limits_assumption="q")
+plot(close)
+---
+//@version=6
+strategy("a", default_qty_value="q")
+plot(close)
+---
+//@version=6
+strategy("a", initial_capital="q")
+plot(close)
+---
+//@version=6
+strategy("a", slippage="q")
+plot(close)
+---
+//@version=6
+strategy("a", commission_value="q")
+plot(close)
+---
+//@version=6
+strategy("a", process_orders_on_close="q")
+plot(close)
+---
+//@version=6
+strategy("a", margin_long="q")
+plot(close)
+---
+//@version=6
+strategy("a", margin_short="q")
+plot(close)
+---
+//@version=6
+strategy("a", explicit_plot_zorder="q")
+plot(close)
+---
+//@version=6
+strategy("a", max_lines_count="q")
+plot(close)
+---
+//@version=6
+strategy("a", max_labels_count="q")
+plot(close)
+---
+//@version=6
+strategy("a", max_boxes_count="q")
+plot(close)
+---
+//@version=6
+strategy("a", calc_bars_count="q")
+plot(close)
+---
+//@version=6
+strategy("a", risk_free_rate="q")
+plot(close)
+---
+//@version=6
+strategy("a", use_bar_magnifier="q")
+plot(close)
+---
+//@version=6
+strategy("a", fill_orders_on_standard_ohlc="q")
+plot(close)
+---
+//@version=6
+strategy("a", max_polylines_count="q")
+plot(close)
+---
+//@version=6
+strategy("a", dynamic_requests="q")
+plot(close)
+---
+//@version=6
+strategy("a", behind_chart="q")
+plot(close)
+---
+//@version=6
+library(title="a", overlay=true, dynamic_requests=true)
+export f(int x) => x
+---
+//@version=6
+library("a", true, true)
+export f(int x) => x
+---
+//@version=6
+library("a", overlay="q")
+export f(int x) => x
+---
+//@version=6
+library("a", dynamic_requests="q")
+export f(int x) => x
+---
+x = 1
+if close > open
+    y = 1
+---
+x = 1 
+---
+x = array.from(1)
+---
+x = array.from()
+---
+x = close​
+---
+    
+x = 1
+---
+x = 1
+ y = 2
+---
+x = " é"
+//   é
+---
+x	=	5
+if close > open
+ 	 y = 1
+---
+if close > open
+	    y = 1
+---
+if close > open
+	if high > low
+		x = 1
+        y = 2
+---
+x = chart.point.from_index(bar_index - close, 1)
+---
+x = request.footprint(100, input.float(70.0), 300)
+---
+x = request.footprint(100, input.int(70), input.float(300))
+---
+log.info("a {0} {1} {2}", 1, "a", true, color.red, line.new(0, 1, 2, 3), array.from(1))
+---
+x = str.format("{0}", color.red)
+y = str.format("{0}", line.new(0, 1, 2, 3))
+z = str.format("{0} {1}", true, 5)
+---
+log.info("a", na)
+log.info(na)
+---
+type P
+    int n
+log.info("{0}", P.new(1))
+---
+x = input.int(na)
+---
+x = input.string(na)
+---
+x = input.color(na)
+---
+x = input.source(na)
+---
+x = input.bool(na)
+---
+x = input(na)
+---
+x = input.int(5, na)
+---
+f(x) => x
+y = f(na)
+---
+f(x) => x
+y = f(close > open ? na : 1)
+---
+//@version=6
+indicator(na)
+plot(close)
+---
+plot(close, na)
+---
+x = input.float(1, "a", na, na)
+---
+f(float x) => x
+y = f(na)

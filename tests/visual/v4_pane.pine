@@ -1,0 +1,16 @@
+//@version=6
+indicator("zz visual 4 pane", shorttitle="Visual 4", overlay=false)
+int k = last_bar_index - bar_index
+float r = ta.rsi(close, 14)
+float h = ta.ema(close, 12) - ta.ema(close, 26)
+h1 = hline(70, "top", color=color.gray)
+h2 = hline(30, "low", color=color.gray, linestyle=hline.style_dotted)
+hline(50, "mid", color=color.new(color.gray, 50), linestyle=hline.style_solid)
+fill(h1, h2, color=color.new(color.purple, 90))
+pr = plot(r, "rsi", color=color.purple)
+p50 = plot(50, "fifty", color=na)
+fill(pr, p50, 80, 50, top_color=color.new(color.green, 0), bottom_color=color.new(color.green, 100))
+plot(20 + h, "hist", style=plot.style_histogram, color=h > 0 ? color.teal : color.red, histbase=20, linewidth=2)
+plot(k < 120 and k > 80 ? 10 + h / 2 : na, "cols", style=plot.style_columns, color=color.orange, histbase=10)
+plot(k < 60 ? r - 20 : na, "area", style=plot.style_areabr, color=color.new(color.blue, 60))
+plotcandle(k < 180 and k > 140 ? r : na, r + 4, r - 4, r + (close - open), title="candles", color=close > open ? color.green : color.red, wickcolor=color.white, bordercolor=color.yellow)

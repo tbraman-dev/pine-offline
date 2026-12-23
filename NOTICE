@@ -1,0 +1,20 @@
+pine-offline
+Copyright (C) 2026 tbraman-dev
+License: AGPL-3.0-only (see LICENSE)
+
+This project uses these packages. npm downloads them; they are not copied into this repository.
+Their license texts are in node_modules after the install.
+
+PineTS (pinets) and Vela-pinets (@luxalgo/vela-pinets), by LuxAlgo. AGPL-3.0-only.
+  https://github.com/LuxAlgo/PineTS
+  https://github.com/LuxAlgo/Vela-pinets
+
+Vela (@luxalgo/vela). Copyright (c) 2026 LuxAlgo. Apache-2.0.
+  https://velacharts.dev
+  This product includes the Vela charting library, developed by LuxAlgo.
+
+Lightweight Charts (lightweight-charts), by TradingView, Inc. Apache-2.0.
+  https://www.tradingview.com/
+
+Packages that these need (acorn, acorn-walk, astring, csstype, fancy-canvas, proxy-compare,
+@floating-ui/*, @zag-js/*): MIT.

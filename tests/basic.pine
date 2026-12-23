@@ -1,0 +1,23 @@
+//@version=6
+// Known values, drawings, hidden table text, requests, inputs, alerts. Checked by run_test.mjs.
+indicator("Engine basic test", overlay=true, max_labels_count=50)
+int len = input.int(20, "Length")
+plot(ta.sma(close, len), "SMA", color.orange)
+plot(close[1], "Prev close", display=display.none)
+float dh = request.security(syminfo.tickerid, "D", high[1], lookahead=barmerge.lookahead_on)
+plot(dh, "Prev day high", color.aqua)
+plot(barstate.isrealtime ? 1 : 0, "Live", display=display.none)
+plot(timenow, "Now", display=display.none)
+showIt() => true
+var table t = showIt() ? table.new(position.bottom_left, 2, 1) : na
+if barstate.islast
+    t.cell(0, 0, "HIDDEN", text_color=color.new(color.black, 100))
+    t.cell(1, 0, "SMA " + str.tostring(ta.sma(close, len), "#.##"), text_color=color.orange)
+    label.new(bar_index, high, "last", style=label.style_label_down)
+    box.new(bar_index - 30, high, bar_index, low, bgcolor=color.new(color.teal, 70))
+    line.new(bar_index - 30, close, bar_index + 20, close, style=line.style_dashed)
+    array<float> a = array.new<float>()
+    [T, H] = request.security_lower_tf(syminfo.tickerid, "1", [time, high])
+    log.info("tick text " + str.tostring(5111, format.mintick) + " " + str.tostring(5111.13, format.mintick) + " " + str.tostring(-0.1, format.mintick) + " " + str.tostring(float(na), format.mintick))
+    log.info("lower bars " + str.tostring(T.size()))
+alertcondition(ta.crossover(close, dh), "Above prev high", "Above prev high")

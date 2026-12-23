@@ -1,0 +1,511 @@
+# Pine v6 built-in functions, read by check.mjs.
+# name(type arg, ?type optional arg) -> result.  No qualifier = series allowed.  ~ before the result = as strong as the strongest argument (const < input < simple < series); ~simple = the same, but never weaker than simple.
+# num = int or float (result int only if every num is int).  T K V = any type, the same one in the whole line.  ... = the last argument can repeat.  ! after the name = global scope only.
+indicator!(const string title, ?const string shorttitle, ?const bool overlay, ?const string format, ?const int precision, ?const scale_type scale, ?const int max_bars_back, ?const string timeframe, ?const bool timeframe_gaps, ?const bool explicit_plot_zorder, ?const int max_lines_count, ?const int max_labels_count, ?const int max_boxes_count, ?const int calc_bars_count, ?const int max_polylines_count, ?const bool dynamic_requests, ?const bool behind_chart) -> void
+strategy!(const string title, ?const string shorttitle, ?const bool overlay, ?const string format, ?const int precision, ?const scale_type scale, ?const int pyramiding, ?const bool calc_on_order_fills, ?const bool calc_on_every_tick, ?const int max_bars_back, ?const int backtest_fill_limits_assumption, ?const string default_qty_type, ?const num default_qty_value, ?const num initial_capital, ?const string currency, ?const int slippage, ?const string commission_type, ?const num commission_value, ?const bool process_orders_on_close, ?const string close_entries_rule, ?const num margin_long, ?const num margin_short, ?const bool explicit_plot_zorder, ?const int max_lines_count, ?const int max_labels_count, ?const int max_boxes_count, ?const int calc_bars_count, ?const num risk_free_rate, ?const bool use_bar_magnifier, ?const bool fill_orders_on_standard_ohlc, ?const int max_polylines_count, ?const bool dynamic_requests, ?const bool behind_chart) -> void
+library!(const string title, ?const bool overlay, ?const bool dynamic_requests) -> void
+plot!(num series, ?const string title, ?color color, ?input int linewidth, ?input plot_style style, ?input bool trackprice, ?input num histbase, ?simple int offset, ?input bool join, ?input bool editable, ?input int show_last, ?input plot_display display, ?input string format, ?input int precision, ?const bool force_overlay, ?input plot_line_style linestyle) -> plot
+plotshape!(num|bool series, ?const string title, ?input string style, ?input string location, ?color color, ?simple int offset, ?const string text, ?color textcolor, ?input bool editable, ?const string size, ?input int show_last, ?input plot_display display, ?input string format, ?input int precision, ?const bool force_overlay) -> void
+plotchar!(num|bool series, ?const string title, ?input string char, ?input string location, ?color color, ?simple int offset, ?const string text, ?color textcolor, ?input bool editable, ?const string size, ?input int show_last, ?input plot_display display, ?input string format, ?input int precision, ?const bool force_overlay) -> void
+plotarrow!(num series, ?const string title, ?color colorup, ?color colordown, ?simple int offset, ?input int minheight, ?input int maxheight, ?input bool editable, ?input int show_last, ?input plot_display display, ?input string format, ?input int precision, ?const bool force_overlay) -> void
+plotbar!(num open, num high, num low, num close, ?const string title, ?color color, ?input bool editable, ?input int show_last, ?input plot_display display, ?input string format, ?input int precision, ?const bool force_overlay) -> void
+plotcandle!(num open, num high, num low, num close, ?const string title, ?color color, ?color wickcolor, ?input bool editable, ?input int show_last, ?color bordercolor, ?input plot_display display, ?input string format, ?input int precision, ?const bool force_overlay) -> void
+hline!(input num price, ?const string title, ?input color color, ?input hline_style linestyle, ?input int linewidth, ?input bool editable, ?input plot_simple_display display) -> hline
+bgcolor!(color color, ?simple int offset, ?input bool editable, ?input int show_last, ?const string title, ?input plot_simple_display display, ?const bool force_overlay) -> void
+barcolor!(color color, ?simple int offset, ?input bool editable, ?input int show_last, ?const string title, ?input plot_simple_display display) -> void
+fill!(hline hline1, hline hline2, ?color color, ?const string title, ?input bool editable, ?const bool fillgaps, ?input plot_simple_display display) -> void
+fill!(plot plot1, plot plot2, ?color color, ?const string title, ?input bool editable, ?input int show_last, ?const bool fillgaps, ?input plot_simple_display display) -> void
+fill!(plot plot1, plot plot2, num top_value, ?num bottom_value, ?color top_color, ?color bottom_color, ?const string title, ?input plot_simple_display display, ?const bool fillgaps, ?input bool editable) -> void
+alertcondition!(bool condition, ?const string title, ?const string message) -> void
+alert(string message, ?input string freq) -> void
+max_bars_back(num|bool|color|string var, const int num) -> void
+na(T x) -> ~simple bool
+nz(num source, ?num replacement) -> ~simple num
+nz(color source, ?color replacement) -> ~simple color
+fixnan(T source) -> T
+int(num x) -> ~int
+float(num x) -> ~float
+bool(num|bool x) -> ~bool
+string(string x) -> ~string
+color(color x) -> ~color
+box(box x) -> box
+line(line x) -> line
+label(label x) -> label
+table(table x) -> table
+linefill(linefill x) -> linefill
+time(string timeframe, ?string session, ?string timezone, ?int bars_back, ?int timeframe_bars_back) -> int
+time(string timeframe, string session, int bars_back, ?int timeframe_bars_back) -> int
+time(string timeframe, int bars_back, ?int timeframe_bars_back) -> int
+time_close(string timeframe, ?string session, ?string timezone, ?int bars_back, ?int timeframe_bars_back) -> int
+time_close(string timeframe, string session, int bars_back, ?int timeframe_bars_back) -> int
+time_close(string timeframe, int bars_back, ?int timeframe_bars_back) -> int
+timestamp(input string dateString) -> const int
+timestamp(int year, int month, int day, ?int hour, ?int minute, ?int second) -> ~simple int
+timestamp(string timezone, int year, int month, int day, ?int hour, ?int minute, ?int second) -> ~simple int
+year(int time, ?string timezone) -> int
+month(int time, ?string timezone) -> int
+weekofyear(int time, ?string timezone) -> int
+dayofmonth(int time, ?string timezone) -> int
+dayofweek(int time, ?string timezone) -> int
+hour(int time, ?string timezone) -> int
+minute(int time, ?string timezone) -> int
+second(int time, ?string timezone) -> int
+ta.alma(num series, int length, simple num offset, simple num sigma, ?simple bool floor) -> float
+ta.atr(simple int length) -> float
+ta.barssince(bool condition) -> int
+ta.bb(num series, int length, simple num mult) -> [float, float, float]
+ta.bbw(num series, int length, simple num mult) -> float
+ta.cci(num source, int length) -> float
+ta.change(num source, ?int length) -> num
+ta.change(bool source, ?int length) -> bool
+ta.cmo(num series, int length) -> float
+ta.cog(num source, int length) -> float
+ta.correlation(num source1, num source2, int length) -> float
+ta.cross(num source1, num source2) -> bool
+ta.crossover(num source1, num source2) -> bool
+ta.crossunder(num source1, num source2) -> bool
+ta.cum(num source) -> float
+ta.dev(num source, int length) -> float
+ta.dmi(simple int diLength, simple int adxSmoothing) -> [float, float, float]
+ta.ema(num source, simple int length) -> float
+ta.falling(num source, int length) -> bool
+ta.highest(num source, int length) -> float
+ta.highest(int length) -> float
+ta.highestbars(num source, int length) -> int
+ta.highestbars(int length) -> int
+ta.hma(num source, simple int length) -> float
+ta.kc(num series, simple int length, simple num mult, ?simple bool useTrueRange) -> [float, float, float]
+ta.kcw(num series, simple int length, simple num mult, ?simple bool useTrueRange) -> float
+ta.linreg(num source, int length, simple int offset) -> float
+ta.lowest(num source, int length) -> float
+ta.lowest(int length) -> float
+ta.lowestbars(num source, int length) -> int
+ta.lowestbars(int length) -> int
+ta.macd(num source, simple int fastlen, simple int slowlen, simple int siglen) -> [float, float, float]
+ta.max(num source) -> float
+ta.median(num source, int length) -> num
+ta.mfi(num series, int length) -> float
+ta.min(num source) -> float
+ta.mode(num source, int length) -> num
+ta.mom(num source, int length) -> float
+ta.percentile_linear_interpolation(num source, int length, simple num percentage) -> float
+ta.percentile_nearest_rank(num source, int length, simple num percentage) -> float
+ta.percentrank(num source, int length) -> float
+ta.pivot_point_levels(string type, bool anchor, ?bool developing) -> array<float>
+ta.pivothigh(num source, int leftbars, int rightbars) -> float
+ta.pivothigh(int leftbars, int rightbars) -> float
+ta.pivotlow(num source, int leftbars, int rightbars) -> float
+ta.pivotlow(int leftbars, int rightbars) -> float
+ta.range(num source, int length) -> num
+ta.rci(num source, simple int length) -> float
+ta.rising(num source, int length) -> bool
+ta.rma(num source, simple int length) -> float
+ta.roc(num source, int length) -> float
+ta.rsi(num source, simple int length) -> float
+ta.sar(simple num start, simple num inc, simple num max) -> float
+ta.sma(num source, int length) -> float
+ta.stdev(num source, int length, ?bool biased) -> float
+ta.stoch(num source, num high, num low, int length) -> float
+ta.supertrend(num factor, simple int atrPeriod) -> [float, float]
+ta.swma(num source) -> float
+ta.tr(simple bool handle_na) -> float
+ta.tsi(num source, simple int short_length, simple int long_length) -> float
+ta.valuewhen(bool condition, T source, simple int occurrence) -> T
+ta.variance(num source, int length, ?bool biased) -> float
+ta.vwap(num source) -> float
+ta.vwap(num source, bool anchor) -> float
+ta.vwap(num source, bool anchor, num stdev_mult) -> [float, float, float]
+ta.vwma(num source, int length) -> float
+ta.wma(num source, int length) -> float
+ta.wpr(int length) -> float
+math.abs(num number) -> ~num
+math.acos(num angle) -> ~float
+math.asin(num angle) -> ~float
+math.atan(num angle) -> ~float
+math.cos(num angle) -> ~float
+math.sin(num angle) -> ~float
+math.tan(num angle) -> ~float
+math.avg(num number, num number...) -> ~simple float
+math.ceil(num number) -> ~int
+math.floor(num number) -> ~int
+math.round(num number) -> ~int
+math.round(num number, int precision) -> ~float
+math.exp(num number) -> ~float
+math.log(num number) -> ~float
+math.log10(num number) -> ~float
+math.max(num number, num number...) -> ~num
+math.min(num number, num number...) -> ~num
+math.pow(num base, num exponent) -> ~float
+math.random(?num min, ?num max, ?int seed) -> float
+math.round_to_mintick(num number) -> ~simple float
+math.sign(num number) -> ~float
+math.sqrt(num number) -> ~float
+math.sum(num source, int length) -> float
+math.todegrees(num radians) -> float
+math.toradians(num degrees) -> float
+str.contains(string source, string str) -> ~bool
+str.endswith(string source, string str) -> ~bool
+str.startswith(string source, string str) -> ~bool
+str.format(string formatString, T args...) -> ~simple string
+str.format_time(int time, ?string format, ?string timezone) -> string
+str.length(string string) -> ~int
+str.lower(string source) -> ~string
+str.upper(string source) -> ~string
+str.trim(string source) -> ~string
+str.match(string source, string regex) -> ~simple string
+str.pos(string source, string str) -> ~int
+str.repeat(string source, int repeat, ?string separator) -> ~string
+str.replace(string source, string target, string replacement, ?int occurrence) -> ~string
+str.replace_all(string source, string target, string replacement) -> ~simple string
+str.split(string string, string separator) -> array<string>
+str.substring(string source, int begin_pos, ?int end_pos) -> ~string
+str.tonumber(string string) -> ~float
+str.tostring(num|bool|string|ENUM|array<num|bool|string|ENUM>|matrix<num|bool|string> value, ?string format) -> ~simple string
+color.new(color color, num transp) -> ~color
+color.rgb(num red, num green, num blue, ?num transp) -> ~color
+color.r(color color) -> ~float
+color.g(color color) -> ~float
+color.b(color color) -> ~float
+color.t(color color) -> ~float
+color.from_gradient(num value, num bottom_value, num top_value, color bottom_color, color top_color) -> color
+input(const int defval, ?const string title, ?const string tooltip, ?const string inline, ?const string group, ?const plot_display display, ?input bool active) -> input int
+input(const float defval, ?const string title, ?const string tooltip, ?const string inline, ?const string group, ?const plot_display display, ?input bool active) -> input float
+input(const bool defval, ?const string title, ?const string tooltip, ?const string inline, ?const string group, ?const plot_display display, ?input bool active) -> input bool
+input(const color defval, ?const string title, ?const string tooltip, ?const string inline, ?const string group, ?const plot_display display, ?input bool active) -> input color
+input(const string defval, ?const string title, ?const string tooltip, ?const string inline, ?const string group, ?const plot_display display, ?input bool active) -> input string
+input(float defval, ?const string title, ?const string inline, ?const string group, ?const string tooltip, ?const plot_display display, ?input bool active) -> float
+input.int(const int defval, ?const string title, ?const int minval, ?const int maxval, ?const int step, ?const string tooltip, ?const string inline, ?const string group, ?const bool confirm, ?const plot_display display, ?input bool active) -> input int
+input.int(const int defval, const string title, const [int] options, ?const string tooltip, ?const string inline, ?const string group, ?const bool confirm, ?const plot_display display, ?input bool active) -> input int
+input.float(const num defval, ?const string title, ?const num minval, ?const num maxval, ?const num step, ?const string tooltip, ?const string inline, ?const string group, ?const bool confirm, ?const plot_display display, ?input bool active) -> input float
+input.float(const num defval, const string title, const [num] options, ?const string tooltip, ?const string inline, ?const string group, ?const bool confirm, ?const plot_display display, ?input bool active) -> input float
+input.bool(const bool defval, ?const string title, ?const string tooltip, ?const string inline, ?const string group, ?const bool confirm, ?const plot_display display, ?input bool active) -> input bool
+input.color(const color defval, ?const string title, ?const string tooltip, ?const string inline, ?const string group, ?const bool confirm, ?const plot_display display, ?input bool active) -> input color
+input.string(const string defval, ?const string title, ?const [string] options, ?const string tooltip, ?const string inline, ?const string group, ?const bool confirm, ?const plot_display display, ?input bool active) -> input string
+input.text_area(const string defval, ?const string title, ?const string tooltip, ?const string group, ?const bool confirm, ?const plot_display display, ?input bool active) -> input string
+input.symbol(const string defval, ?const string title, ?const string tooltip, ?const string inline, ?const string group, ?const bool confirm, ?const plot_display display, ?input bool active) -> input string
+input.session(const string defval, ?const string title, ?const [string] options, ?const string tooltip, ?const string inline, ?const string group, ?const bool confirm, ?const plot_display display, ?input bool active) -> input string
+input.timeframe(const string defval, ?const string title, ?const [string] options, ?const string tooltip, ?const string inline, ?const string group, ?const bool confirm, ?const plot_display display, ?input bool active) -> input string
+input.source(num defval, ?const string title, ?const string tooltip, ?const string inline, ?const string group, ?const plot_display display, ?input bool active, ?const bool confirm) -> float
+input.time(const int defval, ?const string title, ?const string tooltip, ?const string inline, ?const string group, ?const bool confirm, ?const plot_display display, ?input bool active) -> input int
+input.price(const num defval, ?const string title, ?const string tooltip, ?const string inline, ?const string group, ?const bool confirm, ?const plot_display display, ?input bool active) -> input float
+input.enum(const ENUM defval, ?const string title, ?const [ENUM] options, ?const string tooltip, ?const string inline, ?const string group, ?const bool confirm, ?const plot_display display, ?input bool active) -> input ENUM
+request.security(string symbol, string timeframe, T expression, ?simple barmerge_gaps gaps, ?simple barmerge_lookahead lookahead, ?input bool ignore_invalid_symbol, ?string currency, ?simple int calc_bars_count) -> T
+request.security_lower_tf(string symbol, string timeframe, T expression, ?bool ignore_invalid_symbol, ?string currency, ?bool ignore_invalid_timeframe, ?simple int calc_bars_count) -> array<T>
+request.currency_rate(string from, string to, ?bool ignore_invalid_currency) -> float
+request.dividends(string ticker, ?string field, ?simple barmerge_gaps gaps, ?simple barmerge_lookahead lookahead, ?input bool ignore_invalid_symbol, ?string currency) -> float
+request.earnings(string ticker, ?string field, ?simple barmerge_gaps gaps, ?simple barmerge_lookahead lookahead, ?input bool ignore_invalid_symbol, ?string currency) -> float
+request.splits(string ticker, string field, ?simple barmerge_gaps gaps, ?simple barmerge_lookahead lookahead, ?input bool ignore_invalid_symbol) -> float
+request.economic(string country_code, string field, ?simple barmerge_gaps gaps, ?input bool ignore_invalid_symbol) -> float
+request.financial(string symbol, string financial_id, string period, ?simple barmerge_gaps gaps, ?input bool ignore_invalid_symbol, ?string currency) -> float
+request.quandl(string ticker, ?simple barmerge_gaps gaps, ?int index, ?input bool ignore_invalid_symbol) -> float
+request.seed(string source, string symbol, T expression, ?input bool ignore_invalid_symbol, ?simple int calc_bars_count) -> T
+request.footprint(simple int ticks_per_row, ?simple num va_percent, ?simple num imbalance_percent) -> footprint
+footprint.buy_volume(footprint id) -> float
+footprint.sell_volume(footprint id) -> float
+footprint.total_volume(footprint id) -> float
+footprint.delta(footprint id) -> float
+footprint.poc(footprint id) -> volume_row
+footprint.vah(footprint id) -> volume_row
+footprint.val(footprint id) -> volume_row
+footprint.rows(footprint id) -> array<volume_row>
+footprint.get_row_by_price(footprint id, num price) -> volume_row
+volume_row.up_price(volume_row id) -> float
+volume_row.down_price(volume_row id) -> float
+volume_row.buy_volume(volume_row id) -> float
+volume_row.sell_volume(volume_row id) -> float
+volume_row.total_volume(volume_row id) -> float
+volume_row.delta(volume_row id) -> float
+volume_row.has_buy_imbalance(volume_row id) -> bool
+volume_row.has_sell_imbalance(volume_row id) -> bool
+ticker.new(string prefix, string ticker, ?string session, ?string adjustment, ?backadjustment backadjustment, ?settlement settlement_as_close) -> ~simple string
+ticker.modify(string tickerid, ?string session, ?string adjustment, ?backadjustment backadjustment, ?settlement settlement_as_close) -> ~simple string
+ticker.standard(?string symbol) -> ~simple string
+ticker.inherit(string from_tickerid, string symbol) -> ~simple string
+ticker.heikinashi(string symbol) -> ~simple string
+ticker.renko(string symbol, string style, num param, ?bool request_wicks, ?string source) -> ~simple string
+ticker.linebreak(string symbol, int number_of_lines) -> ~simple string
+ticker.kagi(string symbol, string style, num param) -> ~simple string
+ticker.pointfigure(string symbol, string source, string style, num param, int reversal) -> ~simple string
+timeframe.change(?string timeframe) -> bool
+timeframe.in_seconds(?string timeframe) -> ~simple int
+timeframe.from_seconds(int seconds) -> ~simple string
+syminfo.prefix(string symbol) -> ~simple string
+syminfo.ticker(string symbol) -> ~simple string
+log.info(string message) -> void
+log.info(string formatString, T args...) -> void
+log.warning(string message) -> void
+log.warning(string formatString, T args...) -> void
+log.error(string message) -> void
+log.error(string formatString, T args...) -> void
+runtime.error(string message) -> void
+chart.point.new(int time, int index, num price) -> chart.point
+chart.point.from_index(int index, num price) -> chart.point
+chart.point.from_time(int time, num price) -> chart.point
+chart.point.now(?num price) -> chart.point
+chart.point.copy(chart.point id) -> chart.point
+line.new(chart.point first_point, chart.point second_point, ?string xloc, ?string extend, ?color color, ?string style, ?int width, ?const bool force_overlay) -> line
+line.new(int x1, num y1, int x2, num y2, ?string xloc, ?string extend, ?color color, ?string style, ?int width, ?const bool force_overlay) -> line
+line.copy(line id) -> line
+line.delete(line id) -> void
+line.get_price(line id, int x) -> float
+line.get_x1(line id) -> int
+line.get_x2(line id) -> int
+line.get_y1(line id) -> float
+line.get_y2(line id) -> float
+line.set_color(line id, color color) -> void
+line.set_extend(line id, string extend) -> void
+line.set_first_point(line id, chart.point point) -> void
+line.set_second_point(line id, chart.point point) -> void
+line.set_style(line id, string style) -> void
+line.set_width(line id, int width) -> void
+line.set_x1(line id, int x) -> void
+line.set_x2(line id, int x) -> void
+line.set_xloc(line id, int x1, int x2, string xloc) -> void
+line.set_xy1(line id, int x, num y) -> void
+line.set_xy2(line id, int x, num y) -> void
+line.set_y1(line id, num y) -> void
+line.set_y2(line id, num y) -> void
+label.new(chart.point point, ?string text, ?string xloc, ?string yloc, ?color color, ?string style, ?color textcolor, ?int|string size, ?string textalign, ?string tooltip, ?string text_font_family, ?const bool force_overlay, ?text_format text_formatting) -> label
+label.new(int x, num y, ?string text, ?string xloc, ?string yloc, ?color color, ?string style, ?color textcolor, ?int|string size, ?string textalign, ?string tooltip, ?string text_font_family, ?const bool force_overlay, ?text_format text_formatting) -> label
+label.copy(label id) -> label
+label.delete(label id) -> void
+label.get_text(label id) -> string
+label.get_x(label id) -> int
+label.get_y(label id) -> float
+label.set_color(label id, color color) -> void
+label.set_point(label id, chart.point point) -> void
+label.set_size(label id, int|string size) -> void
+label.set_style(label id, string style) -> void
+label.set_text(label id, string text) -> void
+label.set_text_font_family(label id, string text_font_family) -> void
+label.set_text_formatting(label id, text_format text_formatting) -> void
+label.set_textalign(label id, string textalign) -> void
+label.set_textcolor(label id, color textcolor) -> void
+label.set_tooltip(label id, string tooltip) -> void
+label.set_x(label id, int x) -> void
+label.set_xloc(label id, int x, string xloc) -> void
+label.set_xy(label id, int x, num y) -> void
+label.set_y(label id, num y) -> void
+label.set_yloc(label id, string yloc) -> void
+box.new(chart.point top_left, chart.point bottom_right, ?color border_color, ?int border_width, ?string border_style, ?string extend, ?string xloc, ?color bgcolor, ?string text, ?int|string text_size, ?color text_color, ?string text_halign, ?string text_valign, ?string text_wrap, ?string text_font_family, ?const bool force_overlay, ?text_format text_formatting) -> box
+box.new(int left, num top, int right, num bottom, ?color border_color, ?int border_width, ?string border_style, ?string extend, ?string xloc, ?color bgcolor, ?string text, ?int|string text_size, ?color text_color, ?string text_halign, ?string text_valign, ?string text_wrap, ?string text_font_family, ?const bool force_overlay, ?text_format text_formatting) -> box
+box.copy(box id) -> box
+box.delete(box id) -> void
+box.get_bottom(box id) -> float
+box.get_left(box id) -> int
+box.get_right(box id) -> int
+box.get_top(box id) -> float
+box.set_bgcolor(box id, color color) -> void
+box.set_border_color(box id, color color) -> void
+box.set_border_style(box id, string style) -> void
+box.set_border_width(box id, int width) -> void
+box.set_bottom(box id, num bottom) -> void
+box.set_bottom_right_point(box id, chart.point point) -> void
+box.set_extend(box id, string extend) -> void
+box.set_left(box id, int left) -> void
+box.set_lefttop(box id, int left, num top) -> void
+box.set_right(box id, int right) -> void
+box.set_rightbottom(box id, int right, num bottom) -> void
+box.set_text(box id, string text) -> void
+box.set_text_color(box id, color text_color) -> void
+box.set_text_font_family(box id, string text_font_family) -> void
+box.set_text_formatting(box id, text_format text_formatting) -> void
+box.set_text_halign(box id, string text_halign) -> void
+box.set_text_size(box id, int|string text_size) -> void
+box.set_text_valign(box id, string text_valign) -> void
+box.set_text_wrap(box id, string text_wrap) -> void
+box.set_top(box id, num top) -> void
+box.set_top_left_point(box id, chart.point point) -> void
+box.set_xloc(box id, int left, int right, string xloc) -> void
+table.new(string position, int columns, int rows, ?color bgcolor, ?color frame_color, ?int frame_width, ?color border_color, ?int border_width, ?const bool force_overlay) -> table
+table.cell(table table_id, int column, int row, ?string text, ?num width, ?num height, ?color text_color, ?string text_halign, ?string text_valign, ?int|string text_size, ?color bgcolor, ?string tooltip, ?string text_font_family, ?text_format text_formatting) -> void
+table.cell_set_bgcolor(table table_id, int column, int row, ?color bgcolor) -> void
+table.cell_set_height(table table_id, int column, int row, ?num height) -> void
+table.cell_set_text(table table_id, int column, int row, ?string text) -> void
+table.cell_set_text_color(table table_id, int column, int row, ?color text_color) -> void
+table.cell_set_text_font_family(table table_id, int column, int row, string text_font_family) -> void
+table.cell_set_text_formatting(table table_id, int column, int row, text_format text_formatting) -> void
+table.cell_set_text_halign(table table_id, int column, int row, ?string text_halign) -> void
+table.cell_set_text_size(table table_id, int column, int row, ?int|string text_size) -> void
+table.cell_set_text_valign(table table_id, int column, int row, ?string text_valign) -> void
+table.cell_set_tooltip(table table_id, int column, int row, ?string tooltip) -> void
+table.cell_set_width(table table_id, int column, int row, ?num width) -> void
+table.clear(table table_id, int start_column, int start_row, ?int end_column, ?int end_row) -> void
+table.delete(table table_id) -> void
+table.merge_cells(table table_id, int start_column, int start_row, int end_column, int end_row) -> void
+table.set_bgcolor(table table_id, ?color bgcolor) -> void
+table.set_border_color(table table_id, ?color border_color) -> void
+table.set_border_width(table table_id, ?int border_width) -> void
+table.set_frame_color(table table_id, ?color frame_color) -> void
+table.set_frame_width(table table_id, ?int frame_width) -> void
+table.set_position(table table_id, string position) -> void
+linefill.new(line line1, line line2, color color) -> linefill
+linefill.delete(linefill id) -> void
+linefill.get_line1(linefill id) -> line
+linefill.get_line2(linefill id) -> line
+linefill.set_color(linefill id, color color) -> void
+polyline.new(array<chart.point> points, ?bool curved, ?bool closed, ?string xloc, ?color line_color, ?color fill_color, ?string line_style, ?int line_width, ?const bool force_overlay) -> polyline
+polyline.delete(polyline id) -> void
+array.new<T>(?int size, ?T initial_value) -> array<T>
+array.new_bool(?int size, ?bool initial_value) -> array<bool>
+array.new_box(?int size, ?box initial_value) -> array<box>
+array.new_color(?int size, ?color initial_value) -> array<color>
+array.new_float(?int size, ?num initial_value) -> array<float>
+array.new_int(?int size, ?int initial_value) -> array<int>
+array.new_label(?int size, ?label initial_value) -> array<label>
+array.new_line(?int size, ?line initial_value) -> array<line>
+array.new_linefill(?int size, ?linefill initial_value) -> array<linefill>
+array.new_string(?int size, ?string initial_value) -> array<string>
+array.new_table(?int size, ?table initial_value) -> array<table>
+array.from(T arg0...) -> array<T>
+array.abs(array<num> id) -> array<num>
+array.avg(array<num> id) -> num
+array.binary_search(array<num> id, num val) -> int
+array.binary_search_leftmost(array<num> id, num val) -> int
+array.binary_search_rightmost(array<num> id, num val) -> int
+array.clear(array<T> id) -> void
+array.concat(array<T> id1, array<T> id2) -> array<T>
+array.copy(array<T> id) -> array<T>
+array.covariance(array<num> id1, array<num> id2, ?bool biased) -> float
+array.every(array<bool> id) -> bool
+array.fill(array<T> id, T value, ?int index_from, ?int index_to) -> void
+array.first(array<T> id) -> T
+array.get(array<T> id, int index) -> T
+array.includes(array<T> id, T value) -> bool
+array.indexof(array<T> id, T value) -> int
+array.insert(array<T> id, ?int index, T value) -> void
+array.join(array<T> id, ?string separator) -> string
+array.last(array<T> id) -> T
+array.lastindexof(array<T> id, T value) -> int
+array.max(array<num> id, ?int nth) -> num
+array.median(array<num> id) -> num
+array.min(array<num> id, ?int nth) -> num
+array.mode(array<num> id) -> num
+array.percentile_linear_interpolation(array<num> id, num percentage) -> num
+array.percentile_nearest_rank(array<num> id, num percentage) -> num
+array.percentrank(array<num> id, int index) -> num
+array.pop(array<T> id) -> T
+array.push(array<T> id, T value) -> void
+array.range(array<num> id) -> num
+array.remove(array<T> id, int index) -> T
+array.reverse(array<T> id) -> void
+array.set(array<T> id, int index, T value) -> void
+array.shift(array<T> id) -> T
+array.size(array<T> id) -> int
+array.slice(array<T> id, ?int index_from, ?int index_to) -> array<T>
+array.some(array<bool> id) -> bool
+array.sort(array<num|string> id, ?sort_order order) -> void
+array.sort_indices(array<num|string> id, ?sort_order order) -> array<int>
+array.standardize(array<num> id) -> array<num>
+array.stdev(array<num> id, ?bool biased) -> num
+array.sum(array<num> id) -> num
+array.unshift(array<T> id, T value) -> void
+array.variance(array<num> id, ?bool biased) -> num
+map.new<K, V>() -> map<K, V>
+map.clear(map<K, V> id) -> void
+map.contains(map<K, V> id, K key) -> bool
+map.copy(map<K, V> id) -> map<K, V>
+map.get(map<K, V> id, K key) -> V
+map.keys(map<K, V> id) -> array<K>
+map.put(map<K, V> id, K key, V value) -> V
+map.put_all(map<K, V> id, map<K, V> id2) -> void
+map.remove(map<K, V> id, K key) -> V
+map.size(map<K, V> id) -> int
+map.values(map<K, V> id) -> array<V>
+matrix.new<T>(?int rows, ?int columns, ?T initial_value) -> matrix<T>
+matrix.add_col(matrix<T> id, ?int column, ?array<T> array_id) -> void
+matrix.add_row(matrix<T> id, ?int row, ?array<T> array_id) -> void
+matrix.avg(matrix<num> id) -> num
+matrix.col(matrix<T> id, int column) -> array<T>
+matrix.columns(matrix<T> id) -> int
+matrix.concat(matrix<T> id1, matrix<T> id2) -> matrix<T>
+matrix.copy(matrix<T> id) -> matrix<T>
+matrix.det(matrix<num> id) -> num
+matrix.diff(matrix<num> id1, matrix<num>|num id2) -> matrix<num>
+matrix.eigenvalues(matrix<num> id) -> array<num>
+matrix.eigenvectors(matrix<num> id) -> matrix<num>
+matrix.elements_count(matrix<T> id) -> int
+matrix.fill(matrix<T> id, T value, ?int from_row, ?int to_row, ?int from_column, ?int to_column) -> void
+matrix.get(matrix<T> id, int row, int column) -> T
+matrix.inv(matrix<num> id) -> matrix<num>
+matrix.is_antidiagonal(matrix<num> id) -> bool
+matrix.is_antisymmetric(matrix<num> id) -> bool
+matrix.is_binary(matrix<num> id) -> bool
+matrix.is_diagonal(matrix<num> id) -> bool
+matrix.is_identity(matrix<num> id) -> bool
+matrix.is_square(matrix<T> id) -> bool
+matrix.is_stochastic(matrix<num> id) -> bool
+matrix.is_symmetric(matrix<num> id) -> bool
+matrix.is_triangular(matrix<num> id) -> bool
+matrix.is_zero(matrix<num> id) -> bool
+matrix.kron(matrix<num> id1, matrix<num> id2) -> matrix<num>
+matrix.max(matrix<num> id) -> num
+matrix.median(matrix<num> id) -> num
+matrix.min(matrix<num> id) -> num
+matrix.mode(matrix<num> id) -> num
+matrix.mult(matrix<num> id1, array<num> id2) -> array<num>
+matrix.mult(matrix<num> id1, matrix<num>|num id2) -> matrix<num>
+matrix.pinv(matrix<num> id) -> matrix<num>
+matrix.pow(matrix<num> id, int power) -> matrix<num>
+matrix.rank(matrix<num> id) -> int
+matrix.remove_col(matrix<T> id, ?int column) -> array<T>
+matrix.remove_row(matrix<T> id, ?int row) -> array<T>
+matrix.reshape(matrix<T> id, int rows, int columns) -> void
+matrix.reverse(matrix<T> id) -> void
+matrix.row(matrix<T> id, int row) -> array<T>
+matrix.rows(matrix<T> id) -> int
+matrix.set(matrix<T> id, int row, int column, T value) -> void
+matrix.sort(matrix<num|string> id, ?int column, ?sort_order order) -> void
+matrix.submatrix(matrix<T> id, ?int from_row, ?int to_row, ?int from_column, ?int to_column) -> matrix<T>
+matrix.sum(matrix<num> id1, matrix<num>|num id2) -> matrix<num>
+matrix.swap_columns(matrix<T> id, int column1, int column2) -> void
+matrix.swap_rows(matrix<T> id, int row1, int row2) -> void
+matrix.trace(matrix<num> id) -> num
+matrix.transpose(matrix<T> id) -> matrix<T>
+strategy.entry(string id, strategy_direction direction, ?num qty, ?num limit, ?num stop, ?string oca_name, ?input string oca_type, ?string comment, ?string alert_message, ?bool disable_alert) -> void
+strategy.order(string id, strategy_direction direction, ?num qty, ?num limit, ?num stop, ?string oca_name, ?input string oca_type, ?string comment, ?string alert_message, ?bool disable_alert) -> void
+strategy.exit(string id, ?string from_entry, ?num qty, ?num qty_percent, ?num profit, ?num limit, ?num loss, ?num stop, ?num trail_price, ?num trail_points, ?num trail_offset, ?string oca_name, ?string comment, ?string comment_profit, ?string comment_loss, ?string comment_trailing, ?string alert_message, ?string alert_profit, ?string alert_loss, ?string alert_trailing, ?bool disable_alert) -> void
+strategy.close(string id, ?string comment, ?num qty, ?num qty_percent, ?string alert_message, ?bool immediately, ?bool disable_alert) -> void
+strategy.close_all(?string comment, ?string alert_message, ?bool immediately, ?bool disable_alert) -> void
+strategy.cancel(string id) -> void
+strategy.cancel_all() -> void
+strategy.convert_to_account(num value) -> float
+strategy.convert_to_symbol(num value) -> float
+strategy.default_entry_qty(num fill_price) -> float
+strategy.risk.allow_entry_in(simple string value) -> void
+strategy.risk.max_cons_loss_days(simple int count, ?simple string alert_message) -> void
+strategy.risk.max_drawdown(simple num value, simple string type, ?simple string alert_message) -> void
+strategy.risk.max_intraday_filled_orders(simple int count, ?simple string alert_message) -> void
+strategy.risk.max_intraday_loss(simple num value, simple string type, ?simple string alert_message) -> void
+strategy.risk.max_position_size(simple num contracts) -> void
+strategy.closedtrades.commission(int trade_num) -> float
+strategy.closedtrades.entry_bar_index(int trade_num) -> int
+strategy.closedtrades.entry_comment(int trade_num) -> string
+strategy.closedtrades.entry_id(int trade_num) -> string
+strategy.closedtrades.entry_price(int trade_num) -> float
+strategy.closedtrades.entry_time(int trade_num) -> int
+strategy.closedtrades.exit_bar_index(int trade_num) -> int
+strategy.closedtrades.exit_comment(int trade_num) -> string
+strategy.closedtrades.exit_id(int trade_num) -> string
+strategy.closedtrades.exit_price(int trade_num) -> float
+strategy.closedtrades.exit_time(int trade_num) -> int
+strategy.closedtrades.max_drawdown(int trade_num) -> float
+strategy.closedtrades.max_drawdown_percent(int trade_num) -> float
+strategy.closedtrades.max_runup(int trade_num) -> float
+strategy.closedtrades.max_runup_percent(int trade_num) -> float
+strategy.closedtrades.profit(int trade_num) -> float
+strategy.closedtrades.profit_percent(int trade_num) -> float
+strategy.closedtrades.size(int trade_num) -> float
+strategy.opentrades.commission(int trade_num) -> float
+strategy.opentrades.entry_bar_index(int trade_num) -> int
+strategy.opentrades.entry_comment(int trade_num) -> string
+strategy.opentrades.entry_id(int trade_num) -> string
+strategy.opentrades.entry_price(int trade_num) -> float
+strategy.opentrades.entry_time(int trade_num) -> int
+strategy.opentrades.max_drawdown(int trade_num) -> float
+strategy.opentrades.max_drawdown_percent(int trade_num) -> float
+strategy.opentrades.max_runup(int trade_num) -> float
+strategy.opentrades.max_runup_percent(int trade_num) -> float
+strategy.opentrades.profit(int trade_num) -> float
+strategy.opentrades.profit_percent(int trade_num) -> float
+strategy.opentrades.size(int trade_num) -> float

@@ -1,0 +1,31 @@
+//@version=6
+indicator("zz visual 1 labels", shorttitle="Visual 1", overlay=true, behind_chart=false, max_labels_count=300)
+float hi = ta.highest(high, 240)
+float lo = ta.lowest(low, 240)
+float u = (hi - lo) / 24
+row(float n) => hi - u * n
+col(int n) => bar_index - 230 + n * 20
+if barstate.islast
+    string[] st = array.from(label.style_label_up, label.style_label_down, label.style_label_left, label.style_label_right, label.style_label_center, label.style_label_lower_left, label.style_label_lower_right, label.style_label_upper_left, label.style_label_upper_right, label.style_none, label.style_text_outline)
+    for [i, s] in st
+        label.new(col(i), row(1), "Text " + str.tostring(i), style=s, color=color.blue, textcolor=color.white)
+        label.new(col(i), row(5), "two\nlines 8", style=s, color=color.new(color.teal, 30), textcolor=color.yellow, size=size.small)
+    string[] sz = array.from(size.tiny, size.small, size.normal, size.large, size.huge, size.auto)
+    for [i, s] in sz
+        label.new(col(i), row(8), "Size", style=label.style_label_down, color=color.maroon, textcolor=color.white, size=s)
+        label.new(col(i) + 120, row(8), "Size", style=label.style_label_left, color=color.navy, textcolor=color.white, size=s, text_font_family=font.family_monospace)
+    string[] sh = array.from(label.style_circle, label.style_square, label.style_diamond, label.style_flag, label.style_arrowup, label.style_arrowdown, label.style_triangleup, label.style_triangledown, label.style_cross, label.style_xcross)
+    for [i, s] in sh
+        label.new(col(i), row(12), "", style=s, color=color.orange, size=size.normal)
+        label.new(col(i) + 10, row(12), "t", style=s, color=color.orange, textcolor=color.white, size=size.small)
+        label.new(col(i), row(16), "", style=s, color=color.lime, size=size.tiny)
+        label.new(col(i) + 10, row(16), "", style=s, color=color.lime, size=size.large)
+    label.new(col(0), row(20), "long line of text\nab", style=label.style_label_center, color=color.gray, textcolor=color.white, textalign=text.align_left)
+    label.new(col(2), row(20), "long line of text\nab", style=label.style_label_center, color=color.gray, textcolor=color.white, textalign=text.align_right)
+    label.new(col(4), row(20), "bold", style=label.style_label_center, color=color.gray, textcolor=color.white, text_formatting=text.format_bold)
+    label.new(col(5), row(20), "italic", style=label.style_label_center, color=color.gray, textcolor=color.white, text_formatting=text.format_italic)
+    label.new(col(6), row(20), "size 9", style=label.style_label_center, color=color.gray, textcolor=color.white, size=9)
+    label.new(col(7), row(20), "size 18", style=label.style_label_center, color=color.gray, textcolor=color.white, size=18)
+    label.new(col(8), row(20), "", style=label.style_label_down, color=color.gray)
+    label.new(col(9), na, "above", yloc=yloc.abovebar, style=label.style_label_down, color=color.green, textcolor=color.white)
+    label.new(col(10), na, "below", yloc=yloc.belowbar, style=label.style_label_up, color=color.red, textcolor=color.white)
